@@ -27,6 +27,7 @@ jobs:
       - run: python -m simulator.validate templates/class.yaml schemas/class.schema.json
       - run: python -m simulator.validate templates/item.yaml schemas/item.schema.json
       - run: python -m simulator.validate templates/loot-table.yaml schemas/loot-table.schema.json
+      - run: python -m simulator.validate templates/asset-record.yaml schemas/asset-record.schema.json
       - run: python -m simulator.combat_simulator examples/encounters/fire-golem.json --runs 25 --seed 42
       - run: python -m simulator.progression_simulator examples/progression/basic-progression.json
       - run: python -m simulator.economy_simulator examples/economy/basic-economy.json

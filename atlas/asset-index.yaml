@@ -1,8 +1,12 @@
-schema_version: "1.0"
+schema_version: "1.1"
 policy:
   redistribution: "No third-party files are vendored by this index."
   license_statuses: [unverified, verified_at_access, project_approved]
   reminder: "Recheck the exact asset page and license before use or redistribution."
+source_catalogs:
+  unity: "atlas/unity-asset-sources.yaml"
+  repository_snapshot: "research/unity-open-repositories.yaml"
+  report: "research/UNITY_ASSET_ECOSYSTEM_REPORT.md"
 metadata_fields:
   - provider
   - url
@@ -33,8 +37,8 @@ assets:
     category: [sprite-sequence, vfx]
     url: "https://opengameart.org/content/rpg-vfx-pack"
     provider: OpenGameArt contributor
-    license_status: unverified
-    license_note: "Conversation research identified this as CC0; verify the live page and every included file before use."
+    license_status: verified_at_access
+    license_note: "The exact asset page identifies CC0, creator System G6, 8-64 frame sequences, and upstream Unity/Effekseer sources."
     accessed: "2026-08-21"
     tags: [spell, ability, particle, prototype]
   - id: opengameart-rpg-icons-set
@@ -42,8 +46,8 @@ assets:
     category: [icons, ui]
     url: "https://opengameart.org/content/rpg-icons-set"
     provider: OpenGameArt contributor
-    license_status: unverified
-    license_note: "Conversation research identified this as CC0; verify current metadata and attribution requirements."
+    license_status: verified_at_access
+    license_note: "The exact page identifies CC0 and lists upstream Pixabay, Unsplash, and OpenGameArt sources; retain that provenance list."
     accessed: "2026-08-21"
     tags: [spell, ability, item, crafting]
   - id: kenney-game-icons
@@ -51,8 +55,8 @@ assets:
     category: [icons, ui]
     url: "https://kenney.nl/assets/game-icons"
     provider: Kenney
-    license_status: unverified
-    license_note: "Verify the asset page and Kenney license terms at download time."
+    license_status: verified_at_access
+    license_note: "The exact page identifies 105 files and CC0; Kenney's support page confirms game assets on asset pages are CC0."
     accessed: "2026-08-21"
     tags: [hud, ability, prototype]
   - id: itch-free-rpg-effects-index

@@ -96,7 +96,7 @@ Recognize natural-language requests and these optional command forms:
 | `/balance` | tune existing data | baseline metrics, sensitivities, recommended deltas |
 | `/simulate` | define or run experiments | scenario, run count, seed, metrics, report |
 | `/audit` | inspect quality and consistency | schema, math, fairness, readability, risk findings |
-| `/asset` | map presentation needs to assets | search brief, license field, routing metadata |
+| `/asset` | source and qualify implementation/presentation assets | ranked stack, schema-valid asset records, rights evidence, Unity import tests |
 | `/implement` | translate design into engine work | data types, events, systems, tests, acceptance criteria |
 | `/progression` | design or audit growth | XP/unlock curves, time model, cohort risks |
 | `/economy` | design or audit currencies/loot | source/sink ledger, afford time, inflation tests |
@@ -115,6 +115,7 @@ Capture, when relevant:
 - subgenre and combat model: turn-based, real-time, action, tactical, idle, raid;
 - target players and expected mastery;
 - platform, input, camera, party size, and network model;
+- visual dimension (2D/2.5D/3D), engine/editor version, render pipeline, art style, and asset budget;
 - level band, gear assumptions, party composition, and build variance;
 - target TTK/fight length, win rate, recovery frequency, and fail cost;
 - content budget: number of skills, phases, patterns, assets, and production time;
@@ -441,6 +442,21 @@ For each effect define:
 - asset source and license status if external.
 
 Boss telegraphs must remain legible under peak effect density, not only in an empty test scene.
+
+### Asset intake brief
+
+When external assets are requested, route through `agents/asset-scout-agent.md` and return an `asset-record` for every shortlisted candidate.
+
+1. Freeze the target Unity editor/package versions, Built-in/URP/HDRP choice, platform, camera, performance tier, and visual dimension.
+2. Search project-owned and clearly licensed sources first. Treat marketplaces, category pages, public repositories, and a zero price only as discovery signals.
+3. Preserve the exact asset URL, creator, provider, download version, upstream sources, access date, and third-party notices.
+4. Evaluate commercial use, attribution, modification, and **raw redistribution** separately. Never infer one permission from another.
+5. Inspect Unity import risks: dependencies, render-pipeline materials, shaders, scale/axis, rig/avatar, animation, texture channels, LOD/colliders, atlas and compression settings.
+6. For 2.5D, define each candidate's runtime role (sprite, tile, mesh, billboard, world-space VFX) and test mixed-renderer sorting, depth, lighting, and grounding.
+7. Run candidates in an isolated import scene and under peak combat readability before project approval.
+8. Provide a fallback for every candidate with unclear rights, legacy dependencies, or an unmet performance target.
+
+The agent may mark evidence `verified_at_access`; only the project owner can mark an asset `project_approved`. External binary assets are linked, not vendored, unless their license and the user's request explicitly permit redistribution.
 
 ## 13. Research protocol
 

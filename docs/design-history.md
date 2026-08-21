@@ -25,6 +25,14 @@ The public conversation snapshot is available at [RPG 로직 논문 분석](http
 - Added progression/economy calculators, multi-seed Monte Carlo summaries, skill-use/damage/death-share metrics, and explicit unsupported resource metrics.
 - Added specialized research, design, content, balance, presentation, asset, and implementation agent contracts.
 
+## v0.3 Unity asset expansion
+
+- Researched first-party Unity documentation, provider license pages, and current public GitHub metadata for 2D, 2.5D, 3D, VFX, animation, UI, and audio production.
+- Distinguished public code, open content, free downloads, royalty-free services, Unity Companion License, and Asset Store EULA content.
+- Added an asset intake schema that keeps commercial use, attribution, modification, and raw redistribution separate.
+- Expanded Asset Scout with render-pipeline, 2D/2.5D/3D import, provenance, performance, accessibility, and project-owner approval gates.
+- Added a Unity import-sandbox workflow and preserved external assets as links and records instead of vendored files.
+
 ## Deferred to later versions
 
 - 100–150 skill variants, 30–50 monsters, and 50+ boss patterns.

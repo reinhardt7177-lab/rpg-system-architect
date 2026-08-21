@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rpg-system-architect"
-version = "0.2.0"
+version = "0.3.0"
 description = "Data-first RPG design agent, schemas, atlases, and balance simulator"
 readme = "README.md"
 requires-python = ">=3.11"

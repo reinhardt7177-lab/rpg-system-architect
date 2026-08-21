@@ -2,6 +2,14 @@
 
 All notable changes follow a simple versioned project log.
 
+## 0.3.0 — 2026-08-21
+
+- Added a sourced Unity asset ecosystem report covering 2D, 2.5D, 3D, VFX, animation, UI, and audio.
+- Added normalized provider records and a dated snapshot of active public Unity-related GitHub repositories.
+- Added the asset-record schema/template for rights, provenance, Unity compatibility, quality tests, and owner approval.
+- Expanded Asset Scout and the core `/asset` mode with render-pipeline, dimension-specific, import-sandbox, and readability gates.
+- Added a Unity asset-integration workflow and a copy-ready 2.5D scouting prompt.
+
 ## 0.2.0 — 2026-08-21
 
 - Expanded the v1 atlas to 40 skill, 20 monster, and 30 boss-pattern archetypes.

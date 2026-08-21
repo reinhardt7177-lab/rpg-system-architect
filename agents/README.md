@@ -10,3 +10,5 @@ research → system design → content specialist → presentation specialist
 ```
 
 Specialists return artifacts and unresolved decisions to the core agent; they do not silently change another specialist's contract.
+
+Asset requests route through `asset-scout-agent.md` after the target engine/editor, visual dimension, render pipeline, platform, and rights requirements are known. Its shortlisted output must validate against the asset-record schema before implementation routing.
