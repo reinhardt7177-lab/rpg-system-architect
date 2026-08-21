@@ -1,0 +1,12 @@
+schema_version: "1.0"
+question: "How can automated play and player models support balance decisions without overstating human validity?"
+source_ids:
+  - raidenv-2023
+  - fighterdda-2025
+working_principles:
+  - "Use multiple player policies and preserve trace-level data."
+  - "Separate sampling uncertainty from structural model uncertainty."
+  - "Treat automated balance as playtest prioritization, not a replacement for human perception and coordination tests."
+open_questions:
+  - "How should agent policy parameters be fitted to novice, target, and expert telemetry?"
+  - "Which out-of-distribution builds or strategies require adversarial search rather than average-case simulation?"

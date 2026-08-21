@@ -1,0 +1,18 @@
+{
+  "id": "starter-level-1-to-10",
+  "start_level": 1,
+  "max_level": 10,
+  "xp_curve": {
+    "kind": "polynomial",
+    "a": 80,
+    "exponent": 1.35,
+    "c": 20
+  },
+  "encounter": {
+    "xp": 55,
+    "cycle_seconds": 32
+  },
+  "assumptions": [
+    "One expected encounter profile applies to every level in this starter example."
+  ]
+}

@@ -1,0 +1,56 @@
+schema_version: "1.0"
+id: kenney-game-icons
+version: "1.0.0"
+name: Kenney Game Icons
+source:
+  provider: Kenney
+  creator: Kenney
+  asset_url: "https://kenney.nl/assets/game-icons"
+  source_type: open-content-library
+  accessed: "2026-08-21"
+  downloaded_file: "game-icons.zip"
+  source_revision: "1.0"
+classification:
+  dimensions: [2d]
+  content_types: [icons, ui]
+  style_tags: [flat, monochrome, controller]
+  usage: "Input prompts and neutral HUD icons for the prototype UI."
+compatibility:
+  engine: unity
+  editor_versions: ["6000.0 test pending"]
+  render_pipelines: [agnostic]
+  formats: [PNG, SVG]
+  dependencies: []
+  import_notes:
+    - "Import PNG files as Sprite (2D and UI)."
+    - "Create a project-owned Sprite Atlas rather than modifying the source archive."
+rights:
+  license_name: CC0-1.0
+  license_url: "https://kenney.nl/support"
+  license_status: verified_at_access
+  commercial_use: allowed
+  attribution: optional
+  raw_redistribution: allowed
+  modification: allowed
+  notices:
+    - "Do not use the Kenney logo as a project logo or imply endorsement."
+provenance:
+  upstream_sources:
+    - "https://kenney.nl/assets/game-icons"
+    - "https://kenney.nl/support"
+  third_party_notices_checked: true
+  evidence_note: "The asset page identifies 105 files and CC0; the support page confirms game assets are CC0."
+quality:
+  target_platforms: [windows, android, webgl]
+  performance_tier: scalable
+  import_test: not-run
+  visual_fit: 0.75
+  risks:
+    - "Controller-focused icons do not cover the full fantasy item vocabulary."
+  budget_notes:
+    - "Verify atlas size and compression on the lowest target device."
+approval:
+  status: shortlisted
+  approved_by: null
+  decision_date: null
+  reason: "Rights are clear; visual and import tests remain."

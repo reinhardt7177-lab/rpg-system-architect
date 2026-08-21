@@ -1,7 +1,7 @@
 {
   "scenario_id": "fire-golem-duel",
   "scenario_version": "1.0.0",
-  "model_version": "starter-event-sim-0.1.0",
+  "model_version": "starter-event-sim-0.2.0",
   "runs": 1000,
   "seed": 42,
   "player_win_rate": 0.565,
@@ -17,6 +17,25 @@
     "caldera-warden:phase-three": 1.0,
     "caldera-warden:phase-two": 1.0
   },
+  "damage_by_skill_mean_per_run": {
+    "enemy:caldera-warden:caldera-slam": 1562.300422929848,
+    "enemy:caldera-warden:molten-swipe": 3450.665700469393,
+    "player:ember-vanguard:cinder-slash": 14396.09132660369,
+    "player:ember-vanguard:guard-break": 6656.255723724793
+  },
+  "skill_uses_mean_per_run": {
+    "enemy:caldera-warden:caldera-slam": 25.076,
+    "enemy:caldera-warden:molten-swipe": 98.169,
+    "player:ember-vanguard:cinder-slash": 89.252,
+    "player:ember-vanguard:guard-break": 30.216
+  },
+  "death_share_by_source_skill": {
+    "enemy:caldera-warden:caldera-slam": 0.139,
+    "enemy:caldera-warden:molten-swipe": 0.296,
+    "player:ember-vanguard:cinder-slash": 0.385,
+    "player:ember-vanguard:guard-break": 0.18
+  },
+  "resource_starvation_rate": null,
   "assumptions": [
     "Hit chance approximates positioning, reaction, and telegraph success.",
     "No healing, statuses, resource costs, adds, or invulnerability windows are modeled."
@@ -25,6 +44,7 @@
     "Hit chance is a proxy for positioning, reaction, avoidance, and target access.",
     "The model omits navigation, resources, statuses, healing, threat, adds, and invulnerability.",
     "Actors use a fixed highest-priority available-skill policy.",
+    "Resource starvation is not available because the starter encounter schema has no runtime resource loop.",
     "Simulation results require human playtesting for readability, fairness, and enjoyment."
   ]
 }

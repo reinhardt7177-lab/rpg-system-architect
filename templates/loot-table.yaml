@@ -1,0 +1,15 @@
+schema_version: "1.0"
+id: caldera-warden-boss
+version: "1.0.0"
+rolls: 2
+with_replacement: false
+entries:
+  - {item_id: caldera-edge, weight: 8, minimum: 1, maximum: 1}
+  - {item_id: molten-core, weight: 32, minimum: 1, maximum: 2}
+  - {item_id: ember-shard, weight: 60, minimum: 2, maximum: 5}
+guaranteed_item_ids: [warden-token]
+pity:
+  after_failures: 12
+  guaranteed_item_id: caldera-edge
+assumptions:
+  - "Weights apply only among currently eligible entries."

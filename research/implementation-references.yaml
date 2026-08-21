@@ -4,6 +4,11 @@ source_ids:
   - epic-gas-overview
   - epic-gas-understanding
   - effekseer-official
+  - unity-vfx-graph
+  - unity-scriptable-object
+  - unity-particle-systems
+  - godot-resources
+  - xbox-accessibility-cues
 working_principles:
   - "Definitions, runtime state, authoritative effects, and cosmetic feedback should have distinct ownership."
   - "Presentation subscribes to semantic gameplay events; it never decides whether damage occurred."

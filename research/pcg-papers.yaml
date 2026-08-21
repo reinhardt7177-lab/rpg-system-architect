@@ -2,6 +2,7 @@ schema_version: "1.0"
 question: "How should the project explore a broad RPG content possibility space?"
 source_ids:
   - togelius-pcg-2011
+  - ttrpg-as-pcg-2020
 working_principles:
   - "Keep representation, generator, evaluator, and selection/search strategy modular."
   - "Measure behavioral diversity, not only unique names or parameter tuples."

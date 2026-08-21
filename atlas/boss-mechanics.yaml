@@ -1,0 +1,26 @@
+schema_version: "1.0"
+mechanics:
+  - id: interrupt-check
+    success: "Required cast is interrupted before its deadline."
+    fail_state: "Raid-wide or encounter-altering consequence."
+    validation_metrics: [interrupt-success-rate, failure-damage-share]
+  - id: stagger-check
+    success: "Players deliver the required stagger during an exposed window."
+    fail_state: "Boss completes the action or denies the damage window."
+    validation_metrics: [threshold-completion-rate, build-access-rate]
+  - id: add-priority
+    success: "Priority units are controlled or defeated before escalation."
+    fail_state: "Pressure compounds through healing, buffs, or extra hazards."
+    validation_metrics: [add-lifetime, target-swap-delay, wipe-share]
+  - id: arena-objective
+    success: "Players interact with or destroy world objects in time."
+    fail_state: "Arena becomes less safe or boss remains protected."
+    validation_metrics: [objective-time, route-failure-rate]
+  - id: weak-point
+    success: "Players reposition and exploit a temporary vulnerable region."
+    fail_state: "Damage window closes without the intended reward."
+    validation_metrics: [weak-point-uptime, damage-contribution, camera-failures]
+  - id: enrage
+    success: "Encounter ends before pressure exceeds the designed ceiling."
+    fail_state: "Escalation becomes intentionally unsustainable after a clear warning."
+    validation_metrics: [enrage-reach-rate, post-enrage-duration]

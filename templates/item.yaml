@@ -1,0 +1,21 @@
+schema_version: "1.0"
+id: caldera-edge
+version: "1.0.0"
+name: Caldera Edge
+kind: weapon
+rarity: rare
+level_requirement: 30
+stack_limit: 1
+modifiers:
+  - {stat: attack, operation: add, value: 38}
+  - {stat: crit-chance, operation: add, value: 0.03}
+skill_grant_id: cinder-slash
+economy:
+  currency_id: gold
+  buy_price: 1800
+  sell_price: 450
+presentation:
+  icon_asset_id: icon-caldera-edge
+  world_asset_id: weapon-caldera-edge
+notes:
+  - "Prices are a starter assumption pending an economy afford-time target."

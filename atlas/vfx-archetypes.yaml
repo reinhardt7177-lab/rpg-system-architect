@@ -1,4 +1,12 @@
 schema_version: "1.0"
+performance_tiers:
+  low:
+    guidance: [sprite-or-simple-particles, minimal-overdraw, mobile-web-friendly]
+  medium:
+    guidance: [multi-emitter, trail, bounded-distortion, pooled-instances]
+  high:
+    guidance: [gpu-particles, volumetric-or-heavy-distortion, explicit-frame-budget]
+fallback_rule: "Every high-tier effect must name a low-tier variant that preserves danger, target, and timing information."
 vfx_archetypes:
   - id: fire-projectile
     anticipation: hand-or-weapon-charge

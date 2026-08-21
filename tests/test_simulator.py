@@ -5,6 +5,10 @@ import unittest
 
 from simulator.balance_report import recommend
 from simulator.combat_simulator import run_simulation
+from simulator.economy_simulator import simulate_economy
+from simulator.metrics import distribution
+from simulator.monte_carlo import run_seed_sweep
+from simulator.progression_simulator import simulate_progression
 
 
 def fixture() -> dict:
@@ -70,6 +74,42 @@ class SimulatorTests(unittest.TestCase):
         result = recommend(report, target_win_rate=0.55)
         self.assertEqual(result["status"], "harder-than-target")
         self.assertGreater(result["suggested_test_delta"], 0)
+
+    def test_progression_totals_are_monotonic(self) -> None:
+        config = {
+            "id": "progression-test",
+            "start_level": 1,
+            "max_level": 4,
+            "xp_curve": {"kind": "linear", "a": 100, "b": 0},
+            "encounter": {"xp": 50, "cycle_seconds": 30},
+            "assumptions": ["test"],
+        }
+        report = simulate_progression(config)
+        cumulative = [row["cumulative_xp"] for row in report["levels"]]
+        self.assertEqual(cumulative, sorted(cumulative))
+        self.assertEqual(report["total_xp"], 600)
+
+    def test_economy_afford_time_uses_net_rate(self) -> None:
+        config = {
+            "id": "economy-test",
+            "sources": [{"id": "source", "amount_per_event": 100, "events_per_hour": 2}],
+            "sinks": [{"id": "sink", "amount_per_event": 50, "events_per_hour": 1}],
+            "target_purchases": [{"id": "item", "price": 300}],
+            "assumptions": ["test"],
+        }
+        report = simulate_economy(config)
+        self.assertEqual(report["net_per_hour"], 150)
+        self.assertEqual(report["target_purchases"][0]["afford_hours_at_net_rate"], 2)
+
+    def test_distribution_percentiles(self) -> None:
+        report = distribution([1, 2, 3, 4, 5])
+        self.assertEqual(report["p50"], 3)
+        self.assertEqual(report["count"], 5)
+
+    def test_seed_sweep_reports_total_runs(self) -> None:
+        report = run_seed_sweep(fixture(), runs_per_seed=5, seeds=[1, 2])
+        self.assertEqual(report["total_runs"], 10)
+        self.assertEqual(report["player_win_rate_across_seeds"]["count"], 2)
 
 
 if __name__ == "__main__":

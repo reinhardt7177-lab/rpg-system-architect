@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rpg-system-architect/item.schema.json",
+  "title": "RPG Item Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "name", "kind", "rarity", "level_requirement", "stack_limit", "modifiers", "economy", "presentation"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "$ref": "#/$defs/version" },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["weapon", "armor", "accessory", "consumable", "material", "quest", "currency"] },
+    "rarity": { "enum": ["common", "uncommon", "rare", "epic", "legendary", "unique"] },
+    "level_requirement": { "type": "integer", "minimum": 1 },
+    "stack_limit": { "type": "integer", "minimum": 1 },
+    "modifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stat", "operation", "value"],
+        "properties": {
+          "stat": { "$ref": "#/$defs/id" },
+          "operation": { "enum": ["add", "multiply", "override"] },
+          "value": { "type": "number" }
+        }
+      }
+    },
+    "skill_grant_id": { "$ref": "#/$defs/id" },
+    "economy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency_id", "buy_price", "sell_price"],
+      "properties": {
+        "currency_id": { "$ref": "#/$defs/id" },
+        "buy_price": { "type": "number", "minimum": 0 },
+        "sell_price": { "type": "number", "minimum": 0 }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["icon_asset_id"],
+      "properties": {
+        "icon_asset_id": { "$ref": "#/$defs/id" },
+        "world_asset_id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+  }
+}

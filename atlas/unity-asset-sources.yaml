@@ -1,0 +1,215 @@
+schema_version: "1.0"
+accessed: "2026-08-21"
+policy:
+  catalog_role: "Discovery and first-pass rights metadata; not project approval."
+  preferred_order: [project-owned, cc0, permissive-with-attribution, engine-license, marketplace-eula, unclear]
+  prohibited_shortcut: "Free price, public URL, or public GitHub status must never substitute for a license check."
+sources:
+  - id: kenney-assets
+    name: Kenney Assets
+    provider: Kenney
+    url: "https://kenney.nl/assets"
+    source_type: open-content-library
+    dimensions: [2d, 2.5d, 3d]
+    content_types: [sprites, tiles, ui, icons, fonts, models, audio]
+    unity_fit: high
+    license_model: CC0-1.0
+    license_url: "https://kenney.nl/support"
+    license_status: verified_at_access
+    commercial_use: allowed
+    attribution: optional
+    raw_redistribution: allowed-for-assets
+    risk: low
+    note: "CC0 applies to game assets on asset pages; Kenney logos are not included."
+  - id: game-icons-net
+    name: Game-icons.net
+    provider: Game-icons.net contributors
+    url: "https://game-icons.net/"
+    source_type: open-content-library
+    dimensions: [2d]
+    content_types: [icons, svg, png, ui]
+    unity_fit: high
+    license_model: CC-BY-3.0
+    license_url: "https://game-icons.net/about.html"
+    license_status: verified_at_access
+    commercial_use: allowed-with-attribution
+    attribution: required-per-author
+    raw_redistribution: allowed-under-license
+    risk: medium
+    note: "Store creator-level attribution with every selected icon."
+  - id: opengameart
+    name: OpenGameArt
+    provider: OpenGameArt contributors
+    url: "https://opengameart.org/"
+    source_type: mixed-license-library
+    dimensions: [2d, 2.5d, 3d]
+    content_types: [sprites, tiles, models, textures, music, sfx, vfx, ui]
+    unity_fit: medium
+    license_model: per-item
+    license_url: "https://opengameart.org/node/5571"
+    license_status: verify-each-item
+    commercial_use: license-dependent
+    attribution: license-dependent
+    raw_redistribution: license-dependent
+    risk: medium
+    note: "Record every chosen license and upstream source; avoid mixing incompatible share-alike obligations blindly."
+  - id: itch-unity-assets
+    name: itch.io Unity game assets
+    provider: independent creators
+    url: "https://itch.io/game-assets/free/tag-unity"
+    source_type: discovery-marketplace
+    dimensions: [2d, 2.5d, 3d]
+    content_types: [sprites, tiles, models, ui, vfx, audio, tools]
+    unity_fit: high
+    license_model: per-listing
+    license_url: null
+    license_status: verify-each-item
+    commercial_use: unclear-until-checked
+    attribution: unclear-until-checked
+    raw_redistribution: unclear-until-checked
+    risk: high
+    note: "Free and Unity tags are search filters, not usage rights."
+  - id: unity-asset-store
+    name: Unity Asset Store
+    provider: Unity and third-party publishers
+    url: "https://assetstore.unity.com/"
+    source_type: engine-marketplace
+    dimensions: [2d, 2.5d, 3d]
+    content_types: [sprites, models, animation, audio, vfx, tools, templates]
+    unity_fit: very-high
+    license_model: Unity-Asset-Store-EULA-or-labeled-exception
+    license_url: "https://assetstore.unity.com/browse/eula-faq"
+    license_status: verify-each-item
+    commercial_use: generally-allowed-when-integrated
+    attribution: eula-dependent
+    raw_redistribution: forbidden-under-standard-eula
+    risk: medium
+    note: "Check Restricted/Non-standard labels, asset type, seat/entity scope, and publisher terms."
+  - id: quaternius
+    name: Quaternius
+    provider: Quaternius
+    url: "https://quaternius.com/"
+    source_type: open-content-library
+    dimensions: [2.5d, 3d]
+    content_types: [models, characters, environments, props, animations]
+    unity_fit: high
+    license_model: CC0-1.0
+    license_url: "https://quaternius.com/faq.html"
+    license_status: verified_at_access
+    commercial_use: allowed
+    attribution: optional
+    raw_redistribution: allowed
+    risk: low
+    note: "Good basis for a coherent low-poly vertical slice."
+  - id: poly-haven
+    name: Poly Haven
+    provider: Poly Haven
+    url: "https://polyhaven.com/"
+    source_type: open-content-library-and-api
+    dimensions: [2.5d, 3d]
+    content_types: [models, pbr-textures, hdri]
+    unity_fit: high-after-material-setup
+    license_model: CC0-1.0
+    license_url: "https://polyhaven.com/license"
+    license_status: verified_at_access
+    commercial_use: allowed
+    attribution: optional-for-assets
+    raw_redistribution: allowed
+    risk: low
+    note: "The live API has a source-identification request; website branding and user renders are not CC0 assets."
+  - id: ambientcg
+    name: ambientCG
+    provider: ambientCG
+    url: "https://ambientcg.com/"
+    source_type: open-content-library-and-api
+    dimensions: [2.5d, 3d]
+    content_types: [pbr-textures, materials, models, hdri]
+    unity_fit: high-after-material-setup
+    license_model: CC0-1.0
+    license_url: "https://docs.ambientcg.com/license/"
+    license_status: verified_at_access
+    commercial_use: allowed
+    attribution: optional
+    raw_redistribution: allowed
+    risk: low
+    note: "Record asset ID and selected resolution/channel layout for reproducible imports."
+  - id: sketchfab-downloads
+    name: Sketchfab downloadable models
+    provider: individual creators
+    url: "https://sketchfab.com/features/free-3d-models"
+    source_type: mixed-license-library-and-marketplace
+    dimensions: [2.5d, 3d]
+    content_types: [models, scans, animation, textures]
+    unity_fit: medium
+    license_model: per-item-cc-or-standard
+    license_url: "https://sketchfab.com/licenses"
+    license_status: verify-each-item
+    commercial_use: license-dependent
+    attribution: license-dependent
+    raw_redistribution: license-dependent
+    risk: high
+    note: "Filter out NC/ND/SA when incompatible and retain uploader plus exact model URL."
+  - id: adobe-mixamo
+    name: Adobe Mixamo
+    provider: Adobe
+    url: "https://www.mixamo.com/"
+    source_type: free-royalty-free-service
+    dimensions: [3d]
+    content_types: [humanoid-characters, rigging, animations]
+    unity_fit: high
+    license_model: Adobe-service-terms
+    license_url: "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html"
+    license_status: verified-for-game-use-at-access
+    commercial_use: allowed-in-games
+    attribution: not-stated-as-required-in-faq
+    raw_redistribution: not-approved-by-cited-faq
+    risk: medium
+    note: "Treat as a production input, not open content; save evidence and do not publish source FBX packs."
+  - id: effekseer
+    name: Effekseer
+    provider: Effekseer Project
+    url: "https://effekseer.github.io/en/index.html"
+    source_type: open-source-vfx-tool-and-runtime
+    dimensions: [2d, 2.5d, 3d]
+    content_types: [vfx-authoring, vfx-runtime, sample-effects]
+    unity_fit: high
+    license_model: component-and-sample-specific
+    license_url: "https://github.com/effekseer/EffekseerForUnity"
+    license_status: verify-components-and-samples
+    commercial_use: component-dependent
+    attribution: component-dependent
+    raw_redistribution: component-dependent
+    risk: medium
+    note: "Tool exports 2D animations or 3D effects; check each sample effect independently."
+  - id: freesound
+    name: Freesound
+    provider: Freesound contributors
+    url: "https://freesound.org/"
+    source_type: mixed-license-audio-library
+    dimensions: [2d, 2.5d, 3d]
+    content_types: [sfx, ambience, audio]
+    unity_fit: high
+    license_model: per-item-cc0-cc-by-or-cc-by-nc
+    license_url: "https://freesound.org/help/faq/#licenses"
+    license_status: verify-each-item
+    commercial_use: license-dependent
+    attribution: license-dependent
+    raw_redistribution: license-dependent
+    risk: high
+    note: "Exclude BY-NC from commercial builds and keep sound ID/uploader/license in credits data."
+  - id: sonniss-game-audio-gdc
+    name: Sonniss GameAudioGDC
+    provider: Sonniss
+    url: "https://sonniss.com/gameaudiogdc/"
+    source_type: free-royalty-free-bundle
+    dimensions: [2d, 2.5d, 3d]
+    content_types: [sfx, ambience, audio]
+    unity_fit: high
+    license_model: Sonniss-GameAudioGDC-EULA
+    license_url: "https://sonniss.com/gdc-bundle-license/"
+    license_status: verified_at_access
+    commercial_use: allowed-in-media-productions
+    attribution: optional
+    raw_redistribution: forbidden
+    risk: medium
+    note: "AI/ML training is prohibited; do not treat the bundle as open content."

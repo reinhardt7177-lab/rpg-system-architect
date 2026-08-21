@@ -20,6 +20,7 @@ phases:
     pattern_ids:
       - radial-slam
       - line-charge
+      - sweeping-beam
     transition: "At 70% HP, move to center and expose three safe lanes."
   - id: phase-two
     starts_at_hp_ratio: 0.7
@@ -30,6 +31,7 @@ phases:
       - meteor-zones
       - summon-wave
       - line-charge
+      - arena-contraction
     transition: "At 35% HP, destroy the outer ring and clear existing meteors."
   - id: phase-three
     starts_at_hp_ratio: 0.35
@@ -40,6 +42,7 @@ phases:
       - radial-slam
       - meteor-zones
       - interruptible-ultimate
+      - weak-point-exposure
     transition: "Encounter ends at 0 HP."
 patterns:
   - id: radial-slam
@@ -77,6 +80,27 @@ patterns:
     counterplay:
       - "Deal the stagger threshold before the charge completes."
     presentation_event: boss.caldera.furnace-collapse
+  - id: sweeping-beam
+    skill_id: furnace-sweep
+    telegraph_seconds: 1.3
+    recovery_seconds: 1.6
+    counterplay:
+      - "Read the locked sweep direction and cross behind the origin."
+    presentation_event: boss.caldera.sweeping-beam
+  - id: arena-contraction
+    skill_id: caldera-boundary
+    telegraph_seconds: 2.0
+    recovery_seconds: 0.8
+    counterplay:
+      - "Preposition inside the new boundary before persistent heat closes the ring."
+    presentation_event: boss.caldera.arena-contraction
+  - id: weak-point-exposure
+    skill_id: cracked-core
+    telegraph_seconds: 0.8
+    recovery_seconds: 4.0
+    counterplay:
+      - "Move to the exposed back core and commit saved burst during the short opening."
+    presentation_event: boss.caldera.weak-point
 rewards:
   xp: 8400
   currency: 900

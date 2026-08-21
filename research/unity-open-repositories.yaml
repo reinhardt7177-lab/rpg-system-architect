@@ -1,0 +1,211 @@
+schema_version: "1.0"
+snapshot:
+  accessed: "2026-08-21"
+  method: "GitHub REST API plus repository LICENSE/README/ProjectVersion inspection"
+  rule: "Public and archived=false describes availability, not permission or maintenance guarantees."
+  activity_bands:
+    active: "pushed within 12 months"
+    reference: "pushed more than 12 months ago or locked to a legacy editor"
+repositories:
+  - id: unity-2d-extras
+    repo: Unity-Technologies/2d-extras
+    url: "https://github.com/Unity-Technologies/2d-extras"
+    fit: [2d, 2.5d, tilemap, editor-tooling]
+    public: true
+    archived: false
+    pushed_at: "2026-01-16"
+    stars_at_access: 1627
+    license: Unity Companion License
+    license_file: LICENSE.md
+    third_party_notice: "Third Party Notices.md"
+    editor_version: null
+    activity: active
+    adoption: evaluate
+    note: "Rule Tile and Tilemap extensions; keep use tied to Unity-dependent projects."
+  - id: unity-2d-techdemos
+    repo: Unity-Technologies/2d-techdemos
+    url: "https://github.com/Unity-Technologies/2d-techdemos"
+    fit: [2d, 2.5d, tilemap, physics2d, samples]
+    public: true
+    archived: false
+    pushed_at: "2026-03-13"
+    stars_at_access: 1015
+    license: MIT
+    license_file: LICENSE.md
+    third_party_notice: null
+    editor_version: 6000.3.3f1
+    activity: active
+    adoption: recommended-reference
+    note: "Contains example scenes and assets; still inspect individual imported content."
+  - id: unity-playground
+    repo: Unity-Technologies/UnityPlayground
+    url: "https://github.com/Unity-Technologies/UnityPlayground"
+    fit: [2d, physics2d, prototype]
+    public: true
+    archived: false
+    pushed_at: "2026-05-01"
+    stars_at_access: 972
+    license: MIT
+    license_file: License.md
+    third_party_notice: null
+    editor_version: 6000.0.66f2
+    activity: active
+    adoption: recommended-reference
+    note: "Small workshop-oriented components are easier to audit than a full game sample."
+  - id: unity-vfx-graph-samples
+    repo: Unity-Technologies/VisualEffectGraph-Samples
+    url: "https://github.com/Unity-Technologies/VisualEffectGraph-Samples"
+    fit: [2.5d, 3d, vfx, hdrp, samples]
+    public: true
+    archived: false
+    pushed_at: "2024-11-19"
+    stars_at_access: 2115
+    license: Unity Companion License
+    license_file: LICENSE.md
+    third_party_notice: LICENSE-3rdParty.md
+    editor_version: 6000.0.23f1
+    activity: reference
+    adoption: evaluate
+    note: "Check render-pipeline and package versions per branch; third-party assets include separate terms."
+  - id: unity-vfx-toolbox
+    repo: Unity-Technologies/VFXToolbox
+    url: "https://github.com/Unity-Technologies/VFXToolbox"
+    fit: [2d, 2.5d, 3d, vfx, authoring-tool]
+    public: true
+    archived: false
+    pushed_at: "2025-05-19"
+    stars_at_access: 1266
+    license: Unity Companion License
+    license_file: LICENSE.md
+    third_party_notice: null
+    editor_version: null
+    activity: reference
+    adoption: evaluate
+    note: "Useful for flipbook and point-cache pipelines; validate supported Unity/package versions."
+  - id: unity-boat-attack
+    repo: Unity-Technologies/BoatAttack
+    url: "https://github.com/Unity-Technologies/BoatAttack"
+    fit: [3d, urp, environment, water, mobile]
+    public: true
+    archived: false
+    pushed_at: "2025-12-05"
+    stars_at_access: 2777
+    license: Unity Companion License
+    license_file: LICENSE.md
+    third_party_notice: null
+    editor_version: 2020.3.23f1
+    activity: active
+    adoption: concepts-only-until-migrated
+    note: "Repository activity is recent but the root project targets an older editor."
+  - id: unity-boss-room
+    repo: Unity-Technologies/com.unity.multiplayer.samples.coop
+    url: "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop"
+    fit: [3d, rpg, abilities, multiplayer, netcode]
+    public: true
+    archived: false
+    pushed_at: "2026-07-27"
+    stars_at_access: 1971
+    license: Unity Companion License
+    license_file: LICENSE.md
+    third_party_notice: "Third Party Notices.md"
+    editor_version: 6000.0.52f1
+    activity: active
+    adoption: recommended-reference
+    note: "Strong first-party reference for co-op RPG ability flow and latency-aware presentation."
+  - id: unity-ecs-samples
+    repo: Unity-Technologies/EntityComponentSystemSamples
+    url: "https://github.com/Unity-Technologies/EntityComponentSystemSamples"
+    fit: [3d, dots, ecs, performance, crowds]
+    public: true
+    archived: false
+    pushed_at: "2026-08-20"
+    stars_at_access: 8168
+    license: Unity Companion License
+    license_file: LICENSE.md
+    third_party_notice: null
+    editor_version: "multiple projects; inspect selected sample"
+    activity: active
+    adoption: recommended-reference
+    note: "Use for scaling experiments, not as the default architecture for every RPG."
+  - id: unity-megacity-metro
+    repo: Unity-Technologies/megacity-metro
+    url: "https://github.com/Unity-Technologies/megacity-metro"
+    fit: [3d, urp, dots, multiplayer, large-scale]
+    public: true
+    archived: false
+    pushed_at: "2026-04-10"
+    stars_at_access: 1164
+    license: Unity Companion License
+    license_file: LICENCE.md
+    third_party_notice: "inspect package and asset notices"
+    editor_version: 6000.1.0f1
+    activity: active
+    adoption: targeted-reference
+    note: "High-complexity sample for large scenes and networked crowds."
+  - id: unity-fps-sample
+    repo: Unity-Technologies/FPSSample
+    url: "https://github.com/Unity-Technologies/FPSSample"
+    fit: [3d, combat, animation, multiplayer]
+    public: true
+    archived: false
+    pushed_at: "2025-10-23"
+    stars_at_access: 5128
+    license: Unity Companion License
+    license_file: LICENSE.md
+    third_party_notice: null
+    editor_version: 2018.3.8f1
+    activity: active
+    adoption: concepts-only
+    note: "Treat as a legacy architecture reference; do not copy the project wholesale into Unity 6."
+  - id: community-unity-gas
+    repo: No78Vino/gameplay-ability-system-for-unity
+    url: "https://github.com/No78Vino/gameplay-ability-system-for-unity"
+    fit: [3d, rpg, abilities, tags, effects]
+    public: true
+    archived: false
+    pushed_at: "2026-07-02"
+    stars_at_access: 834
+    license: MIT
+    license_file: LICENSE
+    third_party_notice: "inspect dependencies"
+    editor_version: 2022.3.16f1
+    activity: active
+    adoption: prototype-adapter
+    note: "Community implementation; run architecture, allocation, serialization, and package-dependency review."
+  - id: yarn-spinner-unity
+    repo: YarnSpinnerTool/YarnSpinner-Unity
+    url: "https://github.com/YarnSpinnerTool/YarnSpinner-Unity"
+    fit: [2d, 2.5d, 3d, dialogue, narrative, quests]
+    public: true
+    archived: false
+    pushed_at: "2026-08-07"
+    stars_at_access: 818
+    license: MIT
+    license_file: LICENSE.md
+    third_party_notice: "Third-Party Notices.txt"
+    editor_version: "check release compatibility"
+    activity: active
+    adoption: evaluate
+    note: "Narrative integration candidate; pin a release instead of tracking the moving main branch."
+  - id: effekseer-unity
+    repo: effekseer/EffekseerForUnity
+    url: "https://github.com/effekseer/EffekseerForUnity"
+    fit: [2d, 2.5d, 3d, vfx, runtime]
+    public: true
+    archived: false
+    pushed_at: "2026-08-13"
+    stars_at_access: 65
+    license: MIT
+    license_file: LICENSE
+    third_party_notice: "check native runtime and sample-effect licenses"
+    editor_version: "check tagged release"
+    activity: active
+    adoption: evaluate
+    note: "Use only if the team adopts Effekseer as an authoring/runtime dependency."
+watchlist:
+  - repo: Unity-Technologies/2d-animation-samples
+    reason: "No root license file detected; reference only pending clarification."
+  - repo: Unity-Technologies/game-programming-patterns-demo
+    reason: "No root license file detected; reference only pending clarification."
+  - repo: inkle/ink-unity-integration
+    reason: "GitHub license detection returned NOASSERTION and no root license file was found."

@@ -154,6 +154,9 @@ def simulate_once(scenario: dict[str, Any], rng: random.Random) -> dict[str, Any
     now = 0.0
     max_duration = float(scenario["max_duration_seconds"])
     defense_constant = float(scenario["defense_constant"])
+    damage_by_skill: dict[str, float] = {}
+    skill_uses: dict[str, int] = {}
+    death_causes: list[str] = []
 
     while _living(actors, "player") and _living(actors, "enemy") and now < max_duration:
         active = min(
@@ -175,8 +178,14 @@ def simulate_once(scenario: dict[str, Any], rng: random.Random) -> dict[str, Any
             break
         target = min(targets, key=lambda combatant: (combatant.hp_ratio, combatant.actor.id))
 
+        skill_key = f"{active.team}:{active.actor.id}:{skill.id}"
+        skill_uses[skill_key] = skill_uses.get(skill_key, 0) + 1
         damage = _resolve_damage(active, target, skill, defense_constant, rng)
+        damage_by_skill[skill_key] = damage_by_skill.get(skill_key, 0.0) + damage
+        target_was_alive = target.alive
         target.current_hp = max(0.0, target.current_hp - damage)
+        if target_was_alive and not target.alive:
+            death_causes.append(skill_key)
         active.cooldown_ready_at[skill.id] = now + skill.cooldown_seconds
 
         phase = active.current_phase()
@@ -204,6 +213,9 @@ def simulate_once(scenario: dict[str, Any], rng: random.Random) -> dict[str, Any
         "duration_seconds": min(now, max_duration),
         "winner_remaining_hp_ratio": remaining_ratio,
         "reached_phases": reached,
+        "damage_by_skill": damage_by_skill,
+        "skill_uses": skill_uses,
+        "death_causes": death_causes,
     }
 
 
@@ -223,8 +235,17 @@ def run_simulation(scenario: dict[str, Any], runs: int, seed: int) -> dict[str, 
     timeouts = sum(result["winner"] == "timeout" for result in results)
 
     enemy_phase_counts: dict[str, int] = {}
+    damage_totals: dict[str, float] = {}
+    usage_totals: dict[str, int] = {}
+    death_totals: dict[str, int] = {}
     enemy_ids = {actor["id"] for actor in scenario["teams"]["enemy"]}
     for result in results:
+        for key, value in result["damage_by_skill"].items():
+            damage_totals[key] = damage_totals.get(key, 0.0) + value
+        for key, value in result["skill_uses"].items():
+            usage_totals[key] = usage_totals.get(key, 0) + value
+        for key in result["death_causes"]:
+            death_totals[key] = death_totals.get(key, 0) + 1
         for actor_id, phases in result["reached_phases"].items():
             if actor_id in enemy_ids:
                 for phase in phases:
@@ -250,11 +271,22 @@ def run_simulation(scenario: dict[str, Any], runs: int, seed: int) -> dict[str, 
         "enemy_phase_reach_rates": {
             phase: count / runs for phase, count in sorted(enemy_phase_counts.items())
         },
+        "damage_by_skill_mean_per_run": {
+            key: value / runs for key, value in sorted(damage_totals.items())
+        },
+        "skill_uses_mean_per_run": {
+            key: value / runs for key, value in sorted(usage_totals.items())
+        },
+        "death_share_by_source_skill": {
+            key: value / runs for key, value in sorted(death_totals.items())
+        },
+        "resource_starvation_rate": None,
         "assumptions": scenario["assumptions"],
         "limitations": [
             "Hit chance is a proxy for positioning, reaction, avoidance, and target access.",
             "The model omits navigation, resources, statuses, healing, threat, adds, and invulnerability.",
             "Actors use a fixed highest-priority available-skill policy.",
+            "Resource starvation is not available because the starter encounter schema has no runtime resource loop.",
             "Simulation results require human playtesting for readability, fairness, and enjoyment.",
         ],
     }

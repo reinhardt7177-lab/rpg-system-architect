@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rpg-system-architect/asset-record.schema.json",
+  "title": "RPG Asset Intake Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "name",
+    "source",
+    "classification",
+    "compatibility",
+    "rights",
+    "provenance",
+    "quality",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "$ref": "#/$defs/version" },
+    "name": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "creator", "asset_url", "source_type", "accessed"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "creator": { "type": "string", "minLength": 1 },
+        "asset_url": { "type": "string", "format": "uri" },
+        "source_type": {
+          "enum": [
+            "project-owned",
+            "open-content-library",
+            "mixed-license-library",
+            "marketplace",
+            "public-repository",
+            "authoring-service"
+          ]
+        },
+        "accessed": { "type": "string", "format": "date" },
+        "downloaded_file": { "type": "string" },
+        "source_revision": { "type": ["string", "null"] }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimensions", "content_types", "style_tags", "usage"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["2d", "2.5d", "3d"] }
+        },
+        "content_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "style_tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "usage": { "type": "string", "minLength": 1 }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "editor_versions", "render_pipelines", "formats", "dependencies"],
+      "properties": {
+        "engine": { "const": "unity" },
+        "editor_versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "render_pipelines": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["agnostic", "built-in", "urp", "hdrp", "custom"] }
+        },
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9._+-]+$" }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "import_notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license_name",
+        "license_url",
+        "license_status",
+        "commercial_use",
+        "attribution",
+        "raw_redistribution",
+        "modification",
+        "notices"
+      ],
+      "properties": {
+        "license_name": { "type": "string", "minLength": 1 },
+        "license_url": { "type": ["string", "null"], "format": "uri" },
+        "license_status": { "enum": ["unverified", "verified_at_access", "project_approved"] },
+        "commercial_use": { "$ref": "#/$defs/rights-state" },
+        "attribution": { "enum": ["required", "optional", "forbidden", "unclear"] },
+        "raw_redistribution": { "$ref": "#/$defs/rights-state" },
+        "modification": { "$ref": "#/$defs/rights-state" },
+        "notices": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["upstream_sources", "third_party_notices_checked"],
+      "properties": {
+        "upstream_sources": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        },
+        "third_party_notices_checked": { "type": "boolean" },
+        "evidence_note": { "type": "string" }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_platforms", "performance_tier", "import_test", "visual_fit", "risks"],
+      "properties": {
+        "target_platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "performance_tier": { "enum": ["low", "medium", "high", "scalable", "unknown"] },
+        "import_test": { "enum": ["not-run", "passed", "passed-with-changes", "failed"] },
+        "visual_fit": { "type": "number", "minimum": 0, "maximum": 1 },
+        "risks": { "type": "array", "items": { "type": "string" } },
+        "budget_notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "approved_by", "decision_date", "reason"],
+      "properties": {
+        "status": { "enum": ["discovered", "shortlisted", "rejected", "project_approved"] },
+        "approved_by": { "type": ["string", "null"] },
+        "decision_date": { "type": ["string", "null"], "format": "date" },
+        "reason": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "rights-state": { "enum": ["allowed", "forbidden", "restricted", "unclear"] }
+  }
+}

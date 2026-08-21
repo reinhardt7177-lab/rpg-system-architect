@@ -40,3 +40,114 @@ patterns:
     sequence: [preview-zones, conceal, ordered-resolution, recovery]
     counterplay: [remember-order, follow-marker, defensive-fallback]
     tuning_knobs: [sequence_length, preview_seconds, step_interval_seconds]
+
+  - id: donut-aoe
+    pressure_channels: [spatial, timing]
+    sequence: [center-charge, inner-safe-cue, ring-impact, recovery]
+    counterplay: [move-close, timed-defense]
+    tuning_knobs: [inner_radius_m, outer_radius_m, telegraph_seconds, damage]
+  - id: cone-cleave
+    pressure_channels: [spatial, timing]
+    sequence: [face-target, cone-telegraph, cleave, recovery]
+    counterplay: [flank, outrange, block-if-allowed]
+    tuning_knobs: [angle_degrees, range_m, tracking_cutoff_seconds, damage]
+  - id: target-marker
+    pressure_channels: [target-information, spatial]
+    sequence: [select-target, overhead-marker, resolve, clear]
+    counterplay: [separate, route-to-safe-location, transfer-if-allowed]
+    tuning_knobs: [delay_seconds, radius_m, target_rule, damage]
+  - id: spread
+    pressure_channels: [coordination, spatial]
+    sequence: [individual-markers, separation-window, simultaneous-hit, recovery]
+    counterplay: [spread-apart, assign-lanes]
+    tuning_knobs: [player_radius_m, warning_seconds, overlap_multiplier]
+  - id: stack
+    pressure_channels: [coordination, timing]
+    sequence: [shared-marker, gather-window, split-damage, recovery]
+    counterplay: [group-inside-marker, mitigation]
+    tuning_knobs: [minimum_targets, radius_m, total_damage, warning_seconds]
+  - id: chase-aoe
+    pressure_channels: [spatial, resource]
+    sequence: [mark-target, repeated-zones, final-impact, clear]
+    counterplay: [route-edge, preserve-mobility, avoid-crossing-group]
+    tuning_knobs: [drop_count, interval_seconds, radius_m, persistence_seconds]
+  - id: safe-zones
+    pressure_channels: [spatial, recognition]
+    sequence: [hazard-preview, safe-area-reveal, arena-hit, recovery]
+    counterplay: [identify-safe-shape, move-before-lock]
+    tuning_knobs: [safe_zone_count, reveal_seconds, travel_allowance_seconds]
+  - id: floor-destruction
+    pressure_channels: [spatial, memory]
+    sequence: [tile-warning, destruction, reduced-arena, optional-restore]
+    counterplay: [preposition, preserve-safe-routes]
+    tuning_knobs: [tile_count, warning_seconds, destruction_duration_seconds]
+  - id: shield-phase
+    pressure_channels: [target-priority, resource]
+    sequence: [shield-entry, objective-spawn, objective-resolve, shield-break]
+    counterplay: [complete-objective, swap-target, conserve-burst]
+    tuning_knobs: [shield_value, objective_count, timeout_seconds]
+  - id: dps-check
+    pressure_channels: [build-check, execution]
+    sequence: [check-start, escalating-pressure, success-or-fail, recovery]
+    counterplay: [save-burst, optimize-uptime, satisfy-objective]
+    tuning_knobs: [required_damage, window_seconds, failure_consequence]
+  - id: survival-phase
+    pressure_channels: [resource, spatial, timing]
+    sequence: [boss-invulnerable, hazard-sequence, survival-end, reentry]
+    counterplay: [movement, mitigation, resource-planning]
+    tuning_knobs: [duration_seconds, hazard_density, recovery_after_seconds]
+  - id: stagger-check
+    pressure_channels: [target-priority, build-check]
+    sequence: [stagger-window, threshold-progress, break-or-fail, vulnerability]
+    counterplay: [use-stagger-skills, attack-weak-point]
+    tuning_knobs: [stagger_threshold, window_seconds, failure_consequence]
+  - id: rotating-beam
+    pressure_channels: [spatial, timing]
+    sequence: [beam-spawn, direction-cue, rotation, shutdown]
+    counterplay: [rotate-with-gap, cross-using-defense, use-cover]
+    tuning_knobs: [beam_count, degrees_per_second, duration_seconds, safe_gap_degrees]
+  - id: projectile-barrage
+    pressure_channels: [spatial, timing]
+    sequence: [source-charge, volleys, final-volley, recovery]
+    counterplay: [read-lanes, weave, use-cover]
+    tuning_knobs: [volley_count, projectile_speed, lane_spacing, interval_seconds]
+  - id: radial-projectiles
+    pressure_channels: [spatial, timing]
+    sequence: [center-charge, radial-release, travel, fade]
+    counterplay: [stand-between-lanes, distance-adjust]
+    tuning_knobs: [projectile_count, speed, projectile_radius_m, angle_offset]
+  - id: spiral-projectiles
+    pressure_channels: [spatial, pattern-recognition]
+    sequence: [origin-lock, rotating-emission, density-peak, stop]
+    counterplay: [follow-spiral-gap, change-radius]
+    tuning_knobs: [emission_rate, angular_speed, projectile_speed, duration_seconds]
+  - id: expanding-rings
+    pressure_channels: [timing, spatial]
+    sequence: [center-pulse, ring-waves, final-wave, recovery]
+    counterplay: [cross-each-ring, use-height-or-defense-if-allowed]
+    tuning_knobs: [ring_count, speed_mps, interval_seconds, width_m]
+  - id: moving-safe-zone
+    pressure_channels: [spatial, coordination]
+    sequence: [safe-zone-spawn, path-preview, movement, expire]
+    counterplay: [follow-zone, manage-body-blocking, clear-adds]
+    tuning_knobs: [zone_radius_m, path_speed_mps, duration_seconds]
+  - id: grab
+    pressure_channels: [timing, target-information]
+    sequence: [target-lock, grab-windup, capture, release-or-rescue]
+    counterplay: [evade, interrupt, ally-rescue]
+    tuning_knobs: [range_m, windup_seconds, hold_seconds, rescue_threshold]
+  - id: clone
+    pressure_channels: [target-priority, recognition]
+    sequence: [split, clone-patterns, identify-or-clear, merge]
+    counterplay: [read-tell, area-damage, objective-check]
+    tuning_knobs: [clone_count, shared_hp, fake_tells, duration_seconds]
+  - id: weak-point-exposure
+    pressure_channels: [positioning, burst-window]
+    sequence: [exposure-trigger, weak-point-open, damage-window, close]
+    counterplay: [reposition, save-burst, hit-specific-part]
+    tuning_knobs: [window_seconds, damage_multiplier, target_angle]
+  - id: reflection-window
+    pressure_channels: [timing, restraint]
+    sequence: [reflect-cue, active-reflect, resolve, vulnerability]
+    counterplay: [stop-attacking, use-non-reflected-actions, punish-end]
+    tuning_knobs: [warning_seconds, active_seconds, reflected_ratio]

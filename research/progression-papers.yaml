@@ -1,0 +1,15 @@
+schema_version: "1.0"
+question: "How should level, XP, unlock, gear, and zone curves create a coherent progression pace?"
+status: research-queue
+source_ids: []
+working_hypotheses:
+  - "Progression should be evaluated as total time per meaningful unlock, including combat, recovery, travel, and failure."
+  - "Relative offensive and defensive power against the intended content band is more informative than raw stat growth."
+  - "Vertical power, horizontal options, mastery, and content access should be measured separately."
+required_primary_sources:
+  - "Empirical progression/pacing research with disclosed methods and player data."
+  - "Production postmortems that disclose curve goals, telemetry, and boundary conditions."
+open_questions:
+  - "Which pacing metrics predict perceived progress without encouraging compulsive loops?"
+  - "How should catch-up mechanics preserve social access without erasing meaningful investment?"
+warning: "The working hypotheses are design proposals until primary evidence is added."

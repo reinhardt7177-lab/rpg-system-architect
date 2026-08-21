@@ -1,0 +1,20 @@
+schema_version: "1.0"
+animation_archetypes:
+  - id: quick-cast
+    segments: [anticipation, release, recovery]
+    gameplay_markers: [commit, spawn, cancel-end]
+  - id: heavy-melee
+    segments: [anticipation, windup, active, follow-through, recovery]
+    gameplay_markers: [commit, hitbox-on, hitbox-off, cancel-end]
+  - id: channel
+    segments: [startup, loop, interrupted-or-complete, recovery]
+    gameplay_markers: [commit, tick, finish]
+  - id: dash
+    segments: [tell, launch, travel, stop, recovery]
+    gameplay_markers: [movement-start, collision-active, movement-end]
+  - id: boss-transition
+    segments: [lock, move-or-transform, rule-change, release]
+    gameplay_markers: [phase-authority-change, presentation-cue, control-return]
+rules:
+  - "Authoritative hit and state transitions use explicit gameplay markers, not visual-frame guesses."
+  - "Animation cancellation rules must state which costs, cooldowns, and effects are committed."
