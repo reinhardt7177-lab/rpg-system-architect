@@ -30,3 +30,32 @@ statuses:
     default_stack_policy: separate-instances
     cleanse_tags: [dispel.shield]
     presentation_route: status.shield.loop
+  - id: wet
+    category: elemental-primer
+    default_stack_policy: refresh-duration
+    cleanse_tags: [cleanse.elemental, cleanse.water]
+    presentation_route: status.water.wet
+  - id: frozen
+    category: hard-control
+    default_stack_policy: diminishing-returns
+    cleanse_tags: [cleanse.hard-control, cleanse.ice]
+    presentation_route: status.ice.frozen
+  - id: conduct
+    category: elemental-reaction
+    default_stack_policy: refresh-duration
+    cleanse_tags: [cleanse.elemental, cleanse.lightning]
+    presentation_route: status.lightning.conduct
+  - id: mark
+    category: setup
+    default_stack_policy: highest-magnitude
+    cleanse_tags: [cleanse.debuff]
+    presentation_route: status.mark.loop
+fields_required_by_runtime:
+  - duration
+  - tick
+  - stacks
+  - refresh
+  - intensity
+  - dispel-category
+  - presentation-event
+  - icon

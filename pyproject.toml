@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rpg-system-architect"
-version = "0.1.0"
+version = "0.2.0"
 description = "Data-first RPG design agent, schemas, atlases, and balance simulator"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,6 +21,9 @@ rpg-sim = "simulator.combat_simulator:main"
 rpg-boss-sim = "simulator.boss_simulator:main"
 rpg-balance-report = "simulator.balance_report:main"
 rpg-validate = "simulator.validate:main"
+rpg-progression-sim = "simulator.progression_simulator:main"
+rpg-economy-sim = "simulator.economy_simulator:main"
+rpg-monte-carlo = "simulator.monte_carlo:main"
 
 [tool.setuptools]
 packages = ["simulator"]

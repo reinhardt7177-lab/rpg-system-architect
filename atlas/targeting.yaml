@@ -1,0 +1,30 @@
+schema_version: "1.0"
+target_modes:
+  - id: self
+    selection: owner
+    validation: [owner-alive]
+  - id: unit
+    selection: explicit-unit
+    validation: [team-filter, range, line-of-sight, targetable]
+  - id: ground-point
+    selection: world-position
+    validation: [range, navigation-or-surface, arena-bounds]
+  - id: direction
+    selection: origin-plus-vector
+    validation: [input-vector, facing-policy]
+  - id: smart
+    selection: scored-candidate-set
+    validation: [deterministic-tie-break, accessibility-fallback]
+shapes:
+  - {id: point, parameters: []}
+  - {id: circle, parameters: [radius_m]}
+  - {id: ring, parameters: [inner_radius_m, outer_radius_m]}
+  - {id: cone, parameters: [range_m, angle_degrees]}
+  - {id: line, parameters: [length_m, width_m]}
+  - {id: rectangle, parameters: [length_m, width_m]}
+  - {id: arc, parameters: [radius_m, angle_degrees]}
+  - {id: chain, parameters: [bounce_range_m, max_targets]}
+rules:
+  - "Render the same authoritative hit shape used by resolution when a telegraph is required."
+  - "Define origin, facing snapshot/continuous tracking, vertical tolerance, and line-of-sight policy."
+  - "Cap smart-targeting search and use deterministic tie-breaking for replay and networking."

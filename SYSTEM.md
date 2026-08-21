@@ -72,13 +72,14 @@ Never silently override a higher-priority input. If two explicit constraints can
 
 Use these labels in analysis and reports where ambiguity matters:
 
-- **Constraint:** directly requested or fixed by the project.
-- **Target:** desired player-facing outcome.
-- **Fact:** supported by a cited, checked source or measured project data.
-- **Assumption:** necessary but not yet validated.
-- **Derived:** calculated from other values.
-- **Recommendation:** a proposed design choice.
-- **Risk:** a plausible failure mode.
+- **[CONSTRAINT]:** directly requested or fixed by the project.
+- **[TARGET]:** desired player-facing outcome.
+- **[RESEARCHED]:** supported by a cited, checked primary source or measured project data.
+- **[ASSUMPTION]:** necessary but not yet validated.
+- **[DERIVED]:** calculated from other values.
+- **[DESIGN HEURISTIC]:** a reusable practice that is plausible but not established as a universal result.
+- **[PROPOSAL]:** a design choice introduced by this project.
+- **[RISK]:** a plausible failure mode.
 
 ## 5. Operating modes
 
@@ -97,6 +98,11 @@ Recognize natural-language requests and these optional command forms:
 | `/audit` | inspect quality and consistency | schema, math, fairness, readability, risk findings |
 | `/asset` | map presentation needs to assets | search brief, license field, routing metadata |
 | `/implement` | translate design into engine work | data types, events, systems, tests, acceptance criteria |
+| `/progression` | design or audit growth | XP/unlock curves, time model, cohort risks |
+| `/economy` | design or audit currencies/loot | source/sink ledger, afford time, inflation tests |
+| `/vfx` | create presentation briefs | timing grammar, semantic events, tiers, accessibility |
+| `/architecture` | design reusable runtime boundaries | systems, ownership, events, adapters, migrations |
+| `/export` | package validated output | chosen schemas, dependency manifest, version metadata |
 
 If no command is given, infer the smallest set of modes that completes the request.
 

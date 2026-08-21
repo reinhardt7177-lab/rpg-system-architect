@@ -129,3 +129,213 @@ archetypes:
     tuning_knobs: [health_threshold, coefficient, cooldown_seconds, recovery_seconds]
     counterplay: [heal_above_threshold, evade, interrupt, protection]
     presentation_route: combat.finisher.execute
+
+  - id: basic-strike
+    role: rotation-builder
+    grammar: {trigger: active, delivery: melee, target: enemy, shape: point, timing: [windup, impact, recovery], effects: [direct-damage]}
+    tuning_knobs: [coefficient, action_seconds, resource_generation]
+    counterplay: [spacing, block, parry]
+    presentation_route: combat.melee.basic
+
+  - id: heavy-strike
+    role: committed-burst
+    grammar: {trigger: active, delivery: melee, target: enemy, shape: arc, timing: [long-windup, impact, long-recovery], effects: [damage, stagger]}
+    tuning_knobs: [coefficient, windup_seconds, stagger, recovery_seconds]
+    counterplay: [interrupt, evade, punish-recovery]
+    presentation_route: combat.melee.heavy
+
+  - id: multi-hit-combo
+    role: sustained-combo
+    grammar: {trigger: active, delivery: melee, target: enemy, shape: arc, timing: [steps, finish, recovery], effects: [repeated-damage]}
+    tuning_knobs: [hit_count, per_hit_coefficient, cancel_windows, finisher_bonus]
+    counterplay: [disengage, interrupt, armor]
+    presentation_route: combat.melee.combo
+
+  - id: piercing-projectile
+    role: line-cleave
+    grammar: {trigger: active, delivery: projectile, target: direction, shape: line, timing: [cast, travel, impacts], effects: [piercing-damage]}
+    tuning_knobs: [speed, width_m, max_pierces, per_hit_falloff]
+    counterplay: [sidestep, spread, cover]
+    presentation_route: combat.element.projectile.piercing
+
+  - id: homing-projectile
+    role: target-pressure
+    grammar: {trigger: active, delivery: projectile, target: enemy, shape: point, timing: [lock, launch, travel, impact], effects: [direct-damage]}
+    tuning_knobs: [turn_rate, lifetime_seconds, coefficient, reacquire_rules]
+    counterplay: [break-lock, outrun-turn, intercept]
+    presentation_route: combat.element.projectile.homing
+
+  - id: spread-shot
+    role: close-range-ranged-burst
+    grammar: {trigger: active, delivery: projectile, target: direction, shape: cone, timing: [cast, travel, impact], effects: [multi-projectile-damage]}
+    tuning_knobs: [projectile_count, spread_degrees, per_projectile_coefficient, overlap_cap]
+    counterplay: [range, flank, block]
+    presentation_route: combat.ranged.spread
+
+  - id: cone-breath
+    role: frontal-area-pressure
+    grammar: {trigger: active, delivery: beam, target: direction, shape: cone, timing: [inhale, channel, ticks, recovery], effects: [periodic-damage, optional-status]}
+    tuning_knobs: [cone_degrees, range_m, tick_rate, turn_rate]
+    counterplay: [flank, interrupt, outrange]
+    presentation_route: combat.element.breath
+
+  - id: instant-ground-aoe
+    role: area-burst
+    grammar: {trigger: active, delivery: ground, target: point, shape: circle, timing: [cast, telegraph, impact], effects: [area-damage]}
+    tuning_knobs: [range_m, radius_m, coefficient, telegraph_seconds]
+    counterplay: [leave-area, interrupt, mitigation]
+    presentation_route: combat.element.ground.instant
+
+  - id: persistent-zone
+    role: area-denial
+    grammar: {trigger: active, delivery: ground, target: point, shape: circle, timing: [cast, create, ticks, expire], effects: [periodic-damage-or-status]}
+    tuning_knobs: [radius_m, duration_seconds, tick_seconds, stack_policy]
+    counterplay: [reposition, cleanse, zone-removal]
+    presentation_route: combat.element.zone
+
+  - id: bounce-attack
+    role: clustered-target-damage
+    grammar: {trigger: active, delivery: projectile, target: enemy, shape: chain, timing: [launch, impacts, return-or-end], effects: [bounce-damage]}
+    tuning_knobs: [bounce_count, bounce_range_m, falloff, repeat_target_rule]
+    counterplay: [spread, isolate, absorb]
+    presentation_route: combat.ranged.bounce
+
+  - id: leap-attack
+    role: gap-close-area-burst
+    grammar: {trigger: active, delivery: leap, target: point, shape: circle, timing: [launch, airborne, landing, recovery], effects: [movement, area-damage]}
+    tuning_knobs: [distance_m, airborne_seconds, landing_radius_m, coefficient]
+    counterplay: [move-from-marker, anti-air, punish-landing]
+    presentation_route: combat.melee.leap
+
+  - id: spin-attack
+    role: surrounding-cleave
+    grammar: {trigger: active, delivery: melee, target: self, shape: circle, timing: [windup, spin, recovery], effects: [area-damage]}
+    tuning_knobs: [radius_m, hit_count, movement_multiplier, coefficient]
+    counterplay: [disengage, interrupt, block]
+    presentation_route: combat.melee.spin
+
+  - id: counter-stance
+    role: reactive-offense
+    grammar: {trigger: reactive, delivery: instant, target: attacker, shape: point, timing: [stance, trigger, retaliation], effects: [damage, optional-stagger]}
+    tuning_knobs: [window_seconds, retaliation_coefficient, cooldown_seconds]
+    counterplay: [bait, delay, non-attack-action]
+    presentation_route: combat.reactive.counter
+
+  - id: parry
+    role: precision-defense
+    grammar: {trigger: reactive, delivery: instant, target: incoming-attack, shape: self, timing: [startup, parry-window, recovery], effects: [negate, stagger]}
+    tuning_knobs: [window_seconds, recovery_seconds, stagger_value, allowed_attack_tags]
+    counterplay: [feint, unparryable-attack, timing-variation]
+    presentation_route: combat.defense.parry
+
+  - id: regeneration
+    role: sustain
+    grammar: {trigger: active, delivery: instant, target: self-or-ally, shape: point, timing: [cast, periodic-ticks, expire], effects: [heal-over-time]}
+    tuning_knobs: [tick_power, tick_seconds, duration_seconds, dispel_rules]
+    counterplay: [burst, dispel, healing-reduction]
+    presentation_route: combat.restoration.regeneration
+
+  - id: cleanse
+    role: status-removal
+    grammar: {trigger: active, delivery: instant, target: self-or-ally, shape: point, timing: [cast, resolve], effects: [remove-status]}
+    tuning_knobs: [cleanse_tags, count, priority_rule, cooldown_seconds]
+    counterplay: [reapply, bait, uncleanseable-category]
+    presentation_route: combat.restoration.cleanse
+
+  - id: timed-buff
+    role: temporary-power
+    grammar: {trigger: active, delivery: instant, target: self-or-ally, shape: point, timing: [cast, duration, expire], effects: [stat-modifier]}
+    tuning_knobs: [magnitude, duration_seconds, cooldown_seconds, affected_stats]
+    counterplay: [dispel, disengage, pressure-downtime]
+    presentation_route: status.buff
+
+  - id: targeted-debuff
+    role: enemy-weakening
+    grammar: {trigger: active, delivery: instant-or-projectile, target: enemy, shape: point, timing: [cast, apply, duration], effects: [stat-reduction]}
+    tuning_knobs: [magnitude, duration_seconds, hit_chance, cleanse_tags]
+    counterplay: [cleanse, avoid, immunity-window]
+    presentation_route: status.debuff
+
+  - id: mark-target
+    role: setup
+    grammar: {trigger: active, delivery: instant-or-projectile, target: enemy, shape: point, timing: [apply, marked-window, consume-or-expire], effects: [mark]}
+    tuning_knobs: [duration_seconds, consume_effect, stack_policy, team_visibility]
+    counterplay: [cleanse, disengage, deny-consume]
+    presentation_route: status.mark
+
+  - id: stun-strike
+    role: hard-control
+    grammar: {trigger: active, delivery: melee-or-projectile, target: enemy, shape: point, timing: [windup, hit, control, recovery], effects: [damage, stun]}
+    tuning_knobs: [stun_seconds, coefficient, diminishing_returns, cooldown_seconds]
+    counterplay: [evade, control-break, immunity]
+    presentation_route: combat.control.stun
+
+  - id: slow-field
+    role: soft-area-control
+    grammar: {trigger: active, delivery: ground, target: point, shape: circle, timing: [create, persist, expire], effects: [movement-slow]}
+    tuning_knobs: [radius_m, slow_ratio, duration_seconds, tick_seconds]
+    counterplay: [leave-area, cleanse, mobility]
+    presentation_route: combat.control.slow-field
+
+  - id: root-trap
+    role: positional-control
+    grammar: {trigger: trap, delivery: ground, target: area, shape: circle, timing: [place, arm, trigger, root], effects: [root]}
+    tuning_knobs: [arm_seconds, trigger_radius_m, root_seconds, visibility]
+    counterplay: [detect, disarm, cleanse]
+    presentation_route: combat.control.root-trap
+
+  - id: knockback
+    role: displacement
+    grammar: {trigger: active, delivery: melee-or-wave, target: enemy, shape: cone, timing: [windup, impact, displacement], effects: [damage, push]}
+    tuning_knobs: [distance_m, coefficient, collision_damage, immunity_tags]
+    counterplay: [brace, evade, position-away-from-hazard]
+    presentation_route: combat.control.knockback
+
+  - id: pull
+    role: grouping
+    grammar: {trigger: active, delivery: beam-or-ground, target: enemy-or-area, shape: point, timing: [cast, tether, displacement], effects: [pull]}
+    tuning_knobs: [range_m, pull_distance_m, max_targets, break_conditions]
+    counterplay: [break-tether, immunity, line-of-sight]
+    presentation_route: combat.control.pull
+
+  - id: deployable-trap
+    role: prepared-burst-or-control
+    grammar: {trigger: active, delivery: trap, target: point, shape: circle, timing: [place, arm, trigger, expire], effects: [damage-or-status]}
+    tuning_knobs: [max_active, arm_seconds, trigger_radius_m, lifetime_seconds]
+    counterplay: [detect, disarm, avoid]
+    presentation_route: combat.deployable.trap
+
+  - id: deployable-turret
+    role: persistent-ranged-pressure
+    grammar: {trigger: active, delivery: summon, target: point, shape: spawn-zone, timing: [deploy, acquire, fire, expire], effects: [spawn-turret]}
+    tuning_knobs: [lifetime_seconds, fire_rate, turret_attack, target_policy]
+    counterplay: [destroy, outrange, line-of-sight]
+    presentation_route: combat.deployable.turret
+
+  - id: transformation
+    role: temporary-kit-swap
+    grammar: {trigger: active, delivery: instant, target: self, shape: self, timing: [transform, altered-state, revert], effects: [stat-and-skill-swap]}
+    tuning_knobs: [duration_seconds, stat_modifiers, replacement_skill_ids, cancellation]
+    counterplay: [disengage, dispel-if-allowed, punish-revert]
+    presentation_route: combat.transformation
+
+  - id: resource-converter
+    role: economy-of-action
+    grammar: {trigger: active-or-passive, delivery: instant, target: self, shape: self, timing: [commit, convert, lockout], effects: [resource-exchange]}
+    tuning_knobs: [source_amount, target_amount, health_cost, lockout_seconds]
+    counterplay: [pressure-during-conversion, resource-denial]
+    presentation_route: combat.resource.convert
+
+  - id: ultimate-burst
+    role: high-cost-finisher
+    grammar: {trigger: active, delivery: variable, target: enemy-or-area, shape: variable, timing: [long-anticipation, commit, multi-stage-impact, recovery], effects: [high-damage]}
+    tuning_knobs: [charge_cost, coefficient, target_cap, recovery_seconds]
+    counterplay: [interrupt, evade, defensive-ultimate]
+    presentation_route: combat.ultimate.burst
+
+  - id: ultimate-control
+    role: high-cost-battlefield-control
+    grammar: {trigger: active, delivery: area, target: area, shape: circle, timing: [anticipation, expand, control, release], effects: [mass-control]}
+    tuning_knobs: [charge_cost, radius_m, control_seconds, immunity_rules]
+    counterplay: [interrupt, leave-area, control-break]
+    presentation_route: combat.ultimate.control

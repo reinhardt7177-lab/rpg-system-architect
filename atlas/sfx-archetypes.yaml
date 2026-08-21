@@ -1,0 +1,22 @@
+schema_version: "1.0"
+sfx_archetypes:
+  - id: danger-countdown
+    message: timing
+    layers: [initial-warning, accelerating-pulse, resolve]
+    accessibility: "Pair with visual timing and optional haptic cadence."
+  - id: cast-charge
+    message: commitment-and-element
+    layers: [onset, loop, release]
+    accessibility: "Preserve onset and release timing in low-quality variants."
+  - id: confirmed-hit
+    message: successful-contact
+    layers: [transient, material-tail]
+    accessibility: "Differentiate block, immunity, weak-point, and critical results."
+  - id: status-loop
+    message: ongoing-state
+    layers: [apply, sparse-loop, remove]
+    accessibility: "Avoid continuous masking; offer volume category controls."
+  - id: phase-transition
+    message: rule-change
+    layers: [transition-stinger, ambience-shift, completion]
+    accessibility: "Provide matching UI text/icon and animation cue."

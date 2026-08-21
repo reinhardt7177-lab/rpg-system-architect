@@ -1,0 +1,27 @@
+schema_version: "1.0"
+patterns:
+  - id: tank-plus-artillery
+    roles: [tank, artillery]
+    pressure_channels: [target-priority, line-of-sight]
+    failure_risk: "Tank blocks access while artillery removes safe space."
+    tuning_knobs: [spawn_distance, tank-control-frequency, artillery-telegraph]
+  - id: swarm-plus-buffer
+    roles: [swarm, support]
+    pressure_channels: [target-count, priority]
+    failure_risk: "Multiplicative buffs create runaway damage if the support is hidden."
+    tuning_knobs: [swarm_count, buff_radius, support-visibility]
+  - id: controller-plus-bruiser
+    roles: [controller, bruiser]
+    pressure_channels: [movement, sustained-frontline]
+    failure_risk: "Control can convert readable bruiser attacks into unavoidable hits."
+    tuning_knobs: [control-uptime, cleanse-access, bruiser-windup]
+  - id: sniper-plus-shield
+    roles: [artillery, tank]
+    pressure_channels: [line-of-sight, flanking]
+    failure_risk: "Arena geometry may remove all valid counter-routes."
+    tuning_knobs: [cover-count, shield-facing, sniper-relocation]
+  - id: summoner-plus-disruptor
+    roles: [support, disruptor]
+    pressure_channels: [target-count, attention-switching]
+    failure_risk: "Unbounded summons create a non-recoverable state."
+    tuning_knobs: [summon-cap, interrupt-window, despawn-policy]

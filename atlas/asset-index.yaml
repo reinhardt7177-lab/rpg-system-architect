@@ -3,6 +3,21 @@ policy:
   redistribution: "No third-party files are vendored by this index."
   license_statuses: [unverified, verified_at_access, project_approved]
   reminder: "Recheck the exact asset page and license before use or redistribution."
+metadata_fields:
+  - provider
+  - url
+  - license_status
+  - license_note
+  - accessed
+  - commercial_use
+  - attribution_required
+  - redistribution_allowed
+  - engine
+  - format
+  - dimensions
+  - frames
+  - performance_tier
+  - usage
 assets:
   - id: effekseer-tool-and-samples
     name: Effekseer

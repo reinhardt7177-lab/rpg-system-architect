@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: ember-vanguard
+version: "1.0.0"
+name: Ember Vanguard
+roles: [frontline-damage, breaker]
+base_stats:
+  hp: 735
+  attack: 56.5
+  defense: 43
+  speed: 1.05
+growth_per_level:
+  hp: 85
+  attack: 6.5
+  defense: 3
+resource_ids: [stamina]
+skill_unlocks:
+  - {level: 1, skill_id: cinder-slash}
+  - {level: 6, skill_id: guard-break}
+  - {level: 14, skill_id: phoenix-step}
+equipment_slots: [weapon, armor, accessory]
+assumptions:
+  - "Level-one base plus 29 growth steps reproduces the level-30 template before gear."

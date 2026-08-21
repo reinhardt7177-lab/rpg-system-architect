@@ -1,0 +1,15 @@
+schema_version: "1.0"
+question: "How should combat feedback communicate danger, target, timing, impact, and state?"
+source_ids:
+  - epic-gas-understanding
+  - unity-vfx-graph
+  - unity-particle-systems
+  - effekseer-official
+  - xbox-accessibility-cues
+working_principles:
+  - "Gameplay authority emits semantic events; presentation layers subscribe to them."
+  - "Danger and timing cues use redundant visual, audio, shape, motion, and optional haptic channels."
+  - "Every high-cost effect needs a performance tier and a meaning-preserving fallback."
+open_questions:
+  - "What peak effect density preserves recognition on each target device?"
+  - "Which cue combinations remain legible across color-vision, hearing, and cognitive-access needs?"

@@ -49,3 +49,95 @@ archetypes:
     defense: medium
     pressure: target-priority-and-space
     counterplay: [interrupt-summon, eliminate-source, area-damage]
+
+  - id: swarm-minion
+    role: swarm
+    movement: surround
+    attack: rapid-low-damage
+    defense: very-low
+    pressure: attention-and-space
+    counterplay: [area-damage, choke-point, movement]
+  - id: bruiser
+    role: bruiser
+    movement: steady-chase
+    attack: slow-heavy-combo
+    defense: high-hp
+    pressure: sustained-frontline
+    counterplay: [kite, interrupt-heavy, percent-health-damage]
+  - id: sniper
+    role: artillery
+    movement: relocate-between-shots
+    attack: long-telegraph-line-shot
+    defense: very-low
+    pressure: line-of-sight
+    counterplay: [cover, gap-close, interrupt]
+  - id: assassin-ambusher
+    role: skirmisher
+    movement: stealth-flank
+    attack: marked-target-burst
+    defense: evasion
+    pressure: backline-target
+    counterplay: [reveal, group, reserve-defense]
+  - id: charger
+    role: assault
+    movement: lane-charge
+    attack: collision-and-knockback
+    defense: medium
+    pressure: positional
+    counterplay: [sidestep, bait-wall, punish-stun]
+  - id: buffer-support
+    role: support
+    movement: maintain-formation
+    attack: weak-ranged
+    defense: low
+    pressure: amplifies-allies
+    counterplay: [target-priority, dispel, separate]
+  - id: debuffer-support
+    role: support
+    movement: keep-midrange
+    attack: marks-and-debuffs
+    defense: low
+    pressure: resource-and-state
+    counterplay: [cleanse, interrupt, focus]
+  - id: shield-unit
+    role: tank
+    movement: protect-facing
+    attack: shield-bash
+    defense: directional-immunity
+    pressure: blocks-lanes
+    counterplay: [flank, guard-break, displacement]
+  - id: flying-harrier
+    role: skirmisher
+    movement: airborne-orbit
+    attack: dive-and-projectile
+    defense: low
+    pressure: vertical-targeting
+    counterplay: [ranged-focus, anti-air, punish-dive]
+  - id: burrower
+    role: disruptor
+    movement: underground-reposition
+    attack: eruption
+    defense: untargetable-during-burrow
+    pressure: uncertain-origin
+    counterplay: [track-ground-cue, move, punish-emerge]
+  - id: exploder
+    role: disruptor
+    movement: rush-target
+    attack: death-or-proximity-explosion
+    defense: low
+    pressure: forced-spacing
+    counterplay: [ranged-kill, displacement, shield]
+  - id: splitter
+    role: swarm
+    movement: chase
+    attack: melee
+    defense: medium-then-fragments
+    pressure: target-count-growth
+    counterplay: [controlled-finisher, area-damage, crowd-control]
+  - id: elite-hybrid
+    role: elite
+    movement: adaptive
+    attack: two-complementary-patterns
+    defense: one-conditional-layer
+    pressure: combined-but-readable
+    counterplay: [identify-mode, exploit-transition, reserve-cooldown]

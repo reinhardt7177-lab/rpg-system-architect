@@ -26,6 +26,30 @@ elements:
   - id: dark
     gameplay_hooks: [curse, drain, concealment]
     presentation_tags: [smoke, core, distortion]
+  - id: water
+    gameplay_hooks: [wet, cleanse, displacement]
+    presentation_tags: [splash, flow, droplets]
+  - id: arcane
+    gameplay_hooks: [dispel, teleport, unstable-charge]
+    presentation_tags: [rune, geometry, distortion]
+  - id: poison
+    gameplay_hooks: [poison, healing-reduction, spread]
+    presentation_tags: [droplet, haze, bubble]
+  - id: psychic
+    gameplay_hooks: [fear, confusion, reveal-intent]
+    presentation_tags: [ripple, echo, chromatic-offset]
+  - id: untyped
+    gameplay_hooks: []
+    presentation_tags: [semantic-only]
   - id: neutral
     gameplay_hooks: []
     presentation_tags: [generic-impact]
+interactions:
+  - {inputs: [wet, lightning], output: conduct, rule: "Increase chain eligibility within a capped radius."}
+  - {inputs: [wet, ice], output: freeze-buildup, rule: "Add buildup rather than unconditional hard control."}
+  - {inputs: [frozen, heavy-strike], output: shatter, rule: "Consume frozen for burst/stagger under a project-defined cap."}
+  - {inputs: [burn, wind], output: spread-burn, rule: "Transfer a bounded burn instance to eligible nearby targets."}
+interaction_policy:
+  - "Expose discoverable rules through UI, feedback, and early low-risk encounters."
+  - "Cap chains and propagation so one interaction cannot grow without bound."
+  - "Treat every interaction above as a project proposal, not a universal elemental rule."

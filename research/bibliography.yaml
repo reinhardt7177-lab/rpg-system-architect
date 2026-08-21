@@ -96,3 +96,95 @@ sources:
     verification:
       status: primary_checked
       accessed: "2026-08-21"
+
+  - id: unity-vfx-graph
+    title: "Visual Effect Graph"
+    organization: Unity Technologies
+    year: 2025
+    type: official-documentation
+    url: "https://docs.unity3d.com/6000.0/Manual/com.unity.visualeffectgraph.html"
+    topics: [vfx, unity, gpu-particles, implementation]
+    evidence: "Documents Unity's node-based, GPU-simulated Visual Effect Graph and its render-pipeline/platform scope."
+    design_inference: "Reserve high-particle-count or highly customized effects for an appropriate GPU VFX path and provide lower-cost variants."
+    limits: "Availability and suitability depend on the selected Unity/editor, render pipeline, and target platform."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: unity-scriptable-object
+    title: "ScriptableObject"
+    organization: Unity Technologies
+    year: 2025
+    type: official-documentation
+    url: "https://docs.unity3d.com/6000.1/Documentation/Manual/class-ScriptableObject.html"
+    topics: [unity, data-driven-design, implementation]
+    evidence: "Documents ScriptableObject as an asset-backed data container independent of GameObject instances."
+    design_inference: "Validated content definitions can map to ScriptableObject assets while runtime state remains separate."
+    limits: "ScriptableObject is an engine storage mechanism, not a complete ability, validation, or version-migration architecture."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: unity-particle-systems
+    title: "Particle systems"
+    organization: Unity Technologies
+    year: 2025
+    type: official-documentation
+    url: "https://docs.unity3d.com/6000.0/Documentation/Manual/ParticleSystems.html"
+    topics: [vfx, unity, particle-system, implementation]
+    evidence: "Documents Unity's Built-in Particle System and Visual Effect Graph as distinct particle-system solutions."
+    design_inference: "Asset briefs should include a performance tier and allow a built-in-particle or sprite fallback where GPU VFX is unsuitable."
+    limits: "The documentation does not supply a project-specific particle, overdraw, or frame-time budget."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: godot-resources
+    title: "Resources"
+    organization: Godot Engine Project
+    year: 2026
+    type: official-documentation
+    url: "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html"
+    topics: [godot, data-driven-design, serialization, implementation]
+    evidence: "Documents Godot Resources as serializable data containers used by Nodes and editable through the Inspector."
+    design_inference: "Validated RPG definitions can map to custom Resource types while Nodes own runtime behavior."
+    limits: "Resource storage alone does not define combat authority, migrations, or network replication."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: xbox-accessibility-cues
+    title: "Xbox Accessibility Guideline 103: Additional channels for visual and audio cues"
+    organization: Microsoft
+    year: 2026
+    type: official-guideline
+    url: "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103"
+    topics: [accessibility, readability, visual-cues, audio-cues]
+    evidence: "Recommends presenting consequential gameplay information through multiple sensory channels."
+    design_inference: "Boss danger, target, and timing cues should not depend on color or a single sensory channel."
+    limits: "The guideline does not determine exact telegraph duration or contrast targets for a specific encounter."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: ttrpg-as-pcg-2020
+    title: "Tabletop Roleplaying Games as Procedural Content Generators"
+    authors:
+      - Matthew Guzdial
+      - Devi Acharya
+      - Max Kreminski
+      - Michael Cook
+      - Mirjam Eladhari
+      - Antonios Liapis
+      - Anne Sullivan
+    year: 2020
+    type: conference-paper
+    url: "https://doi.org/10.1145/3402942.3409605"
+    doi: "10.1145/3402942.3409605"
+    topics: [rpg, pcg, possibility-space, generative-pipeline]
+    evidence: "Argues that tabletop RPG rules can be studied as procedural generators and connects their design to possibility spaces, expressive range, and generative pipelines."
+    design_inference: "Treat RPG rules and content grammars as generators whose output space and failure cases must be analyzed, not as isolated content lists."
+    limits: "The paper concerns tabletop RPG systems and does not validate a specific digital combat formula or simulator."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
