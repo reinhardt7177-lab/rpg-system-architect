@@ -1,0 +1,32 @@
+schema_version: "1.0"
+statuses:
+  - id: burn
+    category: damage-over-time
+    default_stack_policy: refresh-duration
+    cleanse_tags: [cleanse.elemental, cleanse.fire]
+    presentation_route: status.fire.burn
+  - id: poison
+    category: damage-over-time
+    default_stack_policy: add-stack-refresh-duration
+    cleanse_tags: [cleanse.ailment, cleanse.poison]
+    presentation_route: status.poison.loop
+  - id: slow
+    category: movement-control
+    default_stack_policy: highest-magnitude
+    cleanse_tags: [cleanse.control]
+    presentation_route: status.slow.loop
+  - id: stun
+    category: hard-control
+    default_stack_policy: diminishing-returns
+    cleanse_tags: [cleanse.hard-control]
+    presentation_route: status.stun.loop
+  - id: vulnerable
+    category: damage-amplification
+    default_stack_policy: highest-magnitude
+    cleanse_tags: [cleanse.debuff]
+    presentation_route: status.vulnerable.loop
+  - id: shielded
+    category: absorb
+    default_stack_policy: separate-instances
+    cleanse_tags: [dispel.shield]
+    presentation_route: status.shield.loop

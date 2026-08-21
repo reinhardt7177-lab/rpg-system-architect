@@ -1,0 +1,51 @@
+schema_version: "1.0"
+archetypes:
+  - id: assault-chaser
+    role: assault
+    movement: chase
+    attack: melee-combo
+    defense: low
+    pressure: immediate-distance
+    counterplay: [kite, stagger, punish-recovery]
+  - id: shield-guardian
+    role: tank
+    movement: formation
+    attack: short-range-control
+    defense: frontal-block
+    pressure: protects-priority-targets
+    counterplay: [flank, guard-break, displacement]
+  - id: ranged-artillery
+    role: artillery
+    movement: keep-distance
+    attack: delayed-ground
+    defense: low
+    pressure: movement-and-line-of-sight
+    counterplay: [close-gap, line-of-sight, interrupt]
+  - id: battlefield-controller
+    role: controller
+    movement: anchor-or-retreat
+    attack: zones-and-roots
+    defense: medium
+    pressure: restricts-safe-space
+    counterplay: [dispel, destroy-source, reposition-early]
+  - id: healer-support
+    role: support
+    movement: maintain-ally-range
+    attack: weak-projectile
+    defense: low
+    pressure: extends-enemy-lifetime
+    counterplay: [target-priority, interrupt, healing-reduction]
+  - id: teleport-skirmisher
+    role: skirmisher
+    movement: teleport-flank
+    attack: burst-then-disengage
+    defense: evasion
+    pressure: attention-switching
+    counterplay: [track-telegraph, reserve-control, punish-arrival]
+  - id: summoner-disruptor
+    role: disruptor
+    movement: keep-distance
+    attack: summon-units
+    defense: medium
+    pressure: target-priority-and-space
+    counterplay: [interrupt-summon, eliminate-source, area-damage]

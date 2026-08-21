@@ -1,0 +1,37 @@
+schema_version: "1.0"
+modifiers:
+  - id: explosive
+    applies_to: [projectile, ground]
+    effect: "Adds radial impact with target-cap and falloff controls."
+    budget_cost: 0.25
+    required_fields: [radius_m, falloff, max_targets]
+  - id: piercing
+    applies_to: [projectile, beam, line]
+    effect: "Continues through targets with optional per-hit falloff."
+    budget_cost: 0.20
+    required_fields: [max_pierces, per_hit_falloff]
+  - id: chaining
+    applies_to: [instant, projectile]
+    effect: "Selects subsequent targets inside a bounce radius."
+    budget_cost: 0.30
+    required_fields: [max_targets, bounce_range_m, per_bounce_falloff]
+  - id: lingering
+    applies_to: [ground, impact]
+    effect: "Creates a persistent zone or periodic effect."
+    budget_cost: 0.25
+    required_fields: [duration_seconds, tick_seconds]
+  - id: homing
+    applies_to: [projectile]
+    effect: "Adjusts travel direction toward a valid target."
+    budget_cost: 0.20
+    required_fields: [turn_rate, acquire_cone_degrees]
+  - id: chargeable
+    applies_to: [projectile, melee, beam]
+    effect: "Trades additional commitment for scaled output or range."
+    budget_cost: 0.10
+    required_fields: [min_charge_seconds, max_charge_seconds, max_multiplier]
+  - id: retaliatory
+    applies_to: [shield, block, status]
+    effect: "Triggers a response when a protected actor is hit."
+    budget_cost: 0.20
+    required_fields: [trigger_event, response_effect, internal_cooldown_seconds]

@@ -1,0 +1,98 @@
+schema_version: "1.0"
+last_reviewed: "2026-08-21"
+sources:
+  - id: raidenv-2023
+    title: "RaidEnv: Exploring New Challenges in Automated Content Balancing for Boss Raid Games"
+    authors:
+      - Hyeonchang Jeon
+      - Junyong Lee
+      - Sang Keun Lee
+    year: 2023
+    type: preprint
+    url: "https://arxiv.org/abs/2307.01676"
+    doi: "10.48550/arXiv.2307.01676"
+    topics: [boss, raid, automated-balance, simulation]
+    evidence: "Introduces a customizable MMORPG boss-raid simulator for automated content-balancing research."
+    design_inference: "Use configurable boss scenarios and multiple agent/player profiles when testing phase and pattern balance."
+    limits: "A simulation environment does not establish that its agents reproduce every human player's perception or coordination behavior."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: fighterdda-2025
+    title: "FighterDDA: A Simulation Testbed for Evaluating Director-Based Dynamic Balancing"
+    authors:
+      - Samuel Shields
+      - Edward Melcer
+    year: 2025
+    type: conference-paper
+    url: "https://ojs.aaai.org/index.php/AIIDE/article/view/36846"
+    doi: "10.1609/aiide.v21i1.36846"
+    topics: [rpg, dynamic-difficulty, simulation, player-model]
+    evidence: "Presents a turn-based RPG testbed that rapidly simulates games and exports traces for comparing AI director strategies."
+    design_inference: "Balance reports should preserve play traces and compare multiple player-skill policies, not only aggregate win rate."
+    limits: "Results from a turn-based testbed do not directly determine reaction windows for real-time action combat."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: togelius-pcg-2011
+    title: "Search-Based Procedural Content Generation: A Taxonomy and Survey"
+    authors:
+      - Julian Togelius
+      - Georgios N. Yannakakis
+      - Kenneth O. Stanley
+      - Cameron Browne
+    year: 2011
+    type: journal-paper
+    url: "https://ieeexplore.ieee.org/document/5756645"
+    doi: "10.1109/TCIAIG.2011.2148116"
+    topics: [pcg, search, evaluation, content-space]
+    evidence: "Surveys search-based PCG through content representations, evaluation functions, and search methods."
+    design_inference: "Keep content grammar, evaluation metrics, and generation/search strategy separate so each can evolve independently."
+    limits: "The taxonomy does not prescribe a single RPG skill or encounter representation."
+    verification:
+      status: metadata_checked
+      accessed: "2026-08-21"
+
+  - id: epic-gas-overview
+    title: "Gameplay Ability System for Unreal Engine"
+    organization: Epic Games
+    year: 2026
+    type: official-documentation
+    url: "https://dev.epicgames.com/documentation/unreal-engine/gameplay-ability-system-for-unreal-engine"
+    topics: [implementation, unreal, abilities, attributes, effects]
+    evidence: "Documents Unreal's framework for abilities, attributes, Gameplay Effects, Ability Tasks, and related data-driven interactions."
+    design_inference: "Map agent output to separate ability, attribute, effect, task, and cosmetic-feedback concepts when targeting Unreal."
+    limits: "The framework does not choose balance targets or content taxonomies for a specific game."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: epic-gas-understanding
+    title: "Understanding the Unreal Engine Gameplay Ability System"
+    organization: Epic Games
+    year: 2026
+    type: official-documentation
+    url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system"
+    topics: [implementation, unreal, gameplay-cues, presentation]
+    evidence: "Describes Gameplay Cues as the preferred cosmetic audio/visual feedback mechanism and warns against tying gameplay authority to unreliable cosmetic cue replication."
+    design_inference: "Keep authoritative hit/effect logic separate from VFX and SFX routers."
+    limits: "The recommended architecture is Unreal-specific even though the separation principle is portable."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"
+
+  - id: effekseer-official
+    title: "Effekseer — Particle Effect Creation Tool"
+    organization: Effekseer Project
+    year: 2026
+    type: official-tool-documentation
+    url: "https://effekseer.github.io/en/index.html"
+    topics: [vfx, tooling, unity, unreal, webgl]
+    evidence: "Describes a free, open-source effect editor with 2D/3D export and runtimes/plugins across multiple engines and platforms."
+    design_inference: "Treat Effekseer as one candidate production path for portable authored effects, subject to project tests."
+    limits: "Tool support does not guarantee performance or visual parity for a particular project."
+    verification:
+      status: primary_checked
+      accessed: "2026-08-21"

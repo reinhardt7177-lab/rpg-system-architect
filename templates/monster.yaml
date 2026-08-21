@@ -1,0 +1,37 @@
+schema_version: "1.0"
+id: ashbound-artillery
+version: "1.0.0"
+name: Ashbound Artillery
+kind: standard
+level: 30
+tags:
+  - ranged
+  - fire
+stats:
+  hp: 1450
+  attack: 170
+  defense: 75
+  speed: 0.9
+  crit_chance: 0.05
+  crit_multiplier: 1.5
+behavior:
+  role: artillery
+  movement: keep-distance
+  loop:
+    - acquire
+    - reposition
+    - telegraph
+    - commit
+    - recover
+  counterplay:
+    - "Break line of sight during the cast."
+    - "Close distance and interrupt."
+skill_ids:
+  - ember-mortar
+  - smoke-retreat
+rewards:
+  xp: 190
+  currency: 22
+  loot_table_id: ashbound-standard
+assumptions:
+  - "Target player sustained DPS is 260 before defense."

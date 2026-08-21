@@ -1,0 +1,18 @@
+schema_version: "1.0"
+id: burn
+version: "1.0.0"
+name: Burn
+category: damage-over-time
+duration_seconds: 4
+stack_policy: refresh-duration
+max_stacks: 1
+modifiers: []
+periodic_effect:
+  kind: damage
+  power: 18
+  tick_seconds: 1
+  element: fire
+cleanse_tags:
+  - cleanse.ailment
+  - cleanse.fire
+presentation_event: status.fire.burn

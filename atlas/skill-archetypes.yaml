@@ -1,0 +1,131 @@
+schema_version: "1.0"
+archetypes:
+  - id: projectile-burst
+    role: damage
+    grammar:
+      trigger: active
+      delivery: projectile
+      target: enemy
+      shape: point
+      timing: [cast, travel, impact, recovery]
+      effects: [direct-damage]
+    tuning_knobs: [projectile_speed, coefficient, cooldown_seconds, radius_m]
+    counterplay: [line_of_sight, dodge, intercept]
+    presentation_route: combat.element.projectile
+
+  - id: delayed-ground-burst
+    role: area-denial
+    grammar:
+      trigger: active
+      delivery: ground
+      target: point
+      shape: circle
+      timing: [telegraph, delay, impact, persistence]
+      effects: [area-damage, optional-ground-status]
+    tuning_knobs: [telegraph_seconds, radius_m, coefficient, persistence_seconds]
+    counterplay: [leave_area, interrupt_cast, defensive_cooldown]
+    presentation_route: combat.element.ground-burst
+
+  - id: channeled-beam
+    role: sustained-damage
+    grammar:
+      trigger: active
+      delivery: beam
+      target: direction
+      shape: line
+      timing: [charge, channel, tick, recovery]
+      effects: [periodic-damage]
+    tuning_knobs: [turn_rate, tick_rate, channel_seconds, coefficient]
+    counterplay: [break_line_of_sight, flank, interrupt]
+    presentation_route: combat.element.beam
+
+  - id: chain-strike
+    role: multi-target-damage
+    grammar:
+      trigger: active
+      delivery: instant-chain
+      target: enemy
+      shape: chain
+      timing: [cast, primary-impact, links]
+      effects: [direct-damage, bounce]
+    tuning_knobs: [max_targets, bounce_range_m, falloff, coefficient]
+    counterplay: [spread, isolate, absorb]
+    presentation_route: combat.element.chain
+
+  - id: mobility-strike
+    role: engage-or-escape
+    grammar:
+      trigger: active
+      delivery: dash
+      target: direction
+      shape: line
+      timing: [anticipation, movement, hit, recovery]
+      effects: [movement, direct-damage]
+    tuning_knobs: [distance_m, invulnerability_seconds, coefficient, recovery_seconds]
+    counterplay: [spacing, obstacle, punish_recovery]
+    presentation_route: combat.melee.dash
+
+  - id: persistent-aura
+    role: support-or-pressure
+    grammar:
+      trigger: toggle-or-duration
+      delivery: aura
+      target: self
+      shape: circle
+      timing: [activation, loop, tick, dissipation]
+      effects: [periodic-buff-or-debuff]
+    tuning_knobs: [radius_m, tick_rate, upkeep_cost, magnitude]
+    counterplay: [disengage, dispel, resource_pressure]
+    presentation_route: status.aura
+
+  - id: targeted-restoration
+    role: healing
+    grammar:
+      trigger: active
+      delivery: instant-or-projectile
+      target: ally
+      shape: point
+      timing: [cast, impact]
+      effects: [heal, optional-cleanse]
+    tuning_knobs: [base_power, coefficient, cast_seconds, cooldown_seconds]
+    counterplay: [interrupt, healing-reduction, target-pressure]
+    presentation_route: combat.restoration.target
+
+  - id: reactive-shield
+    role: defense
+    grammar:
+      trigger: reactive
+      delivery: instant
+      target: self-or-ally
+      shape: point
+      timing: [activation, absorb-window, break-or-expire]
+      effects: [shield, optional-retaliation]
+    tuning_knobs: [shield_value, duration_seconds, cooldown_seconds, trigger_window]
+    counterplay: [bait, wait, multi-hit, dispel]
+    presentation_route: combat.defense.shield
+
+  - id: summon-unit
+    role: indirect-pressure
+    grammar:
+      trigger: active
+      delivery: summon
+      target: point
+      shape: spawn-zone
+      timing: [cast, spawn, lifetime, despawn]
+      effects: [spawn-actor]
+    tuning_knobs: [count, lifetime_seconds, summon_stats, cooldown_seconds]
+    counterplay: [kill_summon, interrupt, reposition]
+    presentation_route: combat.summon.spawn
+
+  - id: execute
+    role: finisher
+    grammar:
+      trigger: conditional-active
+      delivery: melee-or-instant
+      target: enemy
+      shape: point
+      timing: [anticipation, commit, impact, recovery]
+      effects: [threshold-damage]
+    tuning_knobs: [health_threshold, coefficient, cooldown_seconds, recovery_seconds]
+    counterplay: [heal_above_threshold, evade, interrupt, protection]
+    presentation_route: combat.finisher.execute

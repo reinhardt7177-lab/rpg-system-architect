@@ -1,0 +1,31 @@
+schema_version: "1.0"
+policy:
+  note: "Elements are semantic and presentational hooks. Mechanical identities are project-defined, not universal."
+elements:
+  - id: physical
+    gameplay_hooks: [armor, bleed, stagger]
+    presentation_tags: [impact, debris, weapon-trail]
+  - id: fire
+    gameplay_hooks: [burn, area-denial, ignition]
+    presentation_tags: [ember, flame, heat-distortion]
+  - id: ice
+    gameplay_hooks: [slow, brittle, freeze]
+    presentation_tags: [frost, crystal, shard]
+  - id: lightning
+    gameplay_hooks: [chain, shock, interrupt]
+    presentation_tags: [charge, arc, flash]
+  - id: earth
+    gameplay_hooks: [stagger, terrain, armor]
+    presentation_tags: [crack, debris, dust]
+  - id: wind
+    gameplay_hooks: [displacement, mobility, projectile-deflection]
+    presentation_tags: [trail, vortex, dissolve]
+  - id: light
+    gameplay_hooks: [heal, shield, reveal]
+    presentation_tags: [rune, glow, ray]
+  - id: dark
+    gameplay_hooks: [curse, drain, concealment]
+    presentation_tags: [smoke, core, distortion]
+  - id: neutral
+    gameplay_hooks: []
+    presentation_tags: [generic-impact]

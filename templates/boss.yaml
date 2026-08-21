@@ -1,0 +1,86 @@
+schema_version: "1.0"
+id: caldera-warden
+version: "1.0.0"
+name: Caldera Warden
+level: 30
+target_fight_seconds: 240
+stats:
+  hp: 21500
+  attack: 125
+  defense: 110
+  speed: 0.9
+  crit_chance: 0.05
+  crit_multiplier: 1.5
+phases:
+  - id: phase-one
+    starts_at_hp_ratio: 1.0
+    purpose: "Teach slam, charge, and persistent-zone rules separately."
+    damage_multiplier: 1.0
+    speed_multiplier: 1.0
+    pattern_ids:
+      - radial-slam
+      - line-charge
+    transition: "At 70% HP, move to center and expose three safe lanes."
+  - id: phase-two
+    starts_at_hp_ratio: 0.7
+    purpose: "Combine movement rules and add target-priority pressure."
+    damage_multiplier: 1.08
+    speed_multiplier: 1.05
+    pattern_ids:
+      - meteor-zones
+      - summon-wave
+      - line-charge
+    transition: "At 35% HP, destroy the outer ring and clear existing meteors."
+  - id: phase-three
+    starts_at_hp_ratio: 0.35
+    purpose: "Test mastery through faster learned patterns and one interrupt check."
+    damage_multiplier: 1.18
+    speed_multiplier: 1.12
+    pattern_ids:
+      - radial-slam
+      - meteor-zones
+      - interruptible-ultimate
+    transition: "Encounter ends at 0 HP."
+patterns:
+  - id: radial-slam
+    skill_id: caldera-slam
+    telegraph_seconds: 1.2
+    recovery_seconds: 1.5
+    counterplay:
+      - "Exit the marked radius or use an allowed defensive response."
+    presentation_event: boss.caldera.radial-slam
+  - id: line-charge
+    skill_id: molten-charge
+    telegraph_seconds: 1.0
+    recovery_seconds: 2.0
+    counterplay:
+      - "Sidestep the lane and punish the wall impact."
+    presentation_event: boss.caldera.line-charge
+  - id: meteor-zones
+    skill_id: falling-cinders
+    telegraph_seconds: 1.4
+    recovery_seconds: 1.0
+    counterplay:
+      - "Route marked zones to the edge without crossing another active lane."
+    presentation_event: boss.caldera.meteor-zones
+  - id: summon-wave
+    skill_id: call-ashbound
+    telegraph_seconds: 1.6
+    recovery_seconds: 2.5
+    counterplay:
+      - "Interrupt the portal or prioritize artillery adds."
+    presentation_event: boss.caldera.summon-wave
+  - id: interruptible-ultimate
+    skill_id: furnace-collapse
+    telegraph_seconds: 5.0
+    recovery_seconds: 3.0
+    counterplay:
+      - "Deal the stagger threshold before the charge completes."
+    presentation_event: boss.caldera.furnace-collapse
+rewards:
+  xp: 8400
+  currency: 900
+  loot_table_id: caldera-warden-boss
+assumptions:
+  - "Solo action RPG with one level-30 target build."
+  - "Human readability and arena routing still require playtesting."

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rpg-system-architect/status.schema.json",
+  "title": "RPG Status Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "name", "category", "duration_seconds", "stack_policy", "max_stacks", "modifiers", "presentation_event"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["damage-over-time", "heal-over-time", "buff", "debuff", "control", "shield", "mark"] },
+    "duration_seconds": { "type": "number", "minimum": 0 },
+    "stack_policy": { "enum": ["none", "refresh-duration", "add-stack-refresh-duration", "highest-magnitude", "separate-instances", "diminishing-returns"] },
+    "max_stacks": { "type": "integer", "minimum": 1 },
+    "modifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stat", "operation", "value"],
+        "properties": {
+          "stat": { "$ref": "#/$defs/id" },
+          "operation": { "enum": ["add", "multiply", "override"] },
+          "value": { "type": "number" }
+        }
+      }
+    },
+    "periodic_effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "power", "tick_seconds", "element"],
+      "properties": {
+        "kind": { "enum": ["damage", "heal", "resource"] },
+        "power": { "type": "number" },
+        "tick_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "element": { "$ref": "#/$defs/id" }
+      }
+    },
+    "cleanse_tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "presentation_event": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+  }
+}

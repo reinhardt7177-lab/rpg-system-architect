@@ -1,0 +1,12 @@
+schema_version: "1.0"
+question: "How should an RPG combat-design agent represent and evaluate combat content?"
+source_ids:
+  - fighterdda-2025
+  - togelius-pcg-2011
+working_principles:
+  - "Represent authored content separately from the policy that uses it and the evaluator that scores it."
+  - "Compare novice, target, and expert policies where difficulty is part of the claim."
+  - "Preserve traces for outlier and failure-mode analysis."
+open_questions:
+  - "Which player-policy parameters best approximate action-RPG mastery?"
+  - "How should positioning and telegraph recognition be calibrated from playtest telemetry?"

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "fire-golem-duel",
+  "version": "1.0.0",
+  "mode": "duel",
+  "max_duration_seconds": 300,
+  "defense_constant": 100,
+  "teams": {
+    "player": [
+      {
+        "id": "ember-vanguard",
+        "name": "Ember Vanguard",
+        "level": 30,
+        "hp": 5200,
+        "attack": 310,
+        "defense": 145,
+        "speed": 1.05,
+        "crit_chance": 0.15,
+        "crit_multiplier": 1.5,
+        "hit_chance": 0.9,
+        "damage_variance": 0.08,
+        "skills": [
+          {
+            "id": "cinder-slash",
+            "base_power": 25,
+            "coefficient": 1.05,
+            "cooldown_seconds": 2.5,
+            "cast_seconds": 0.55,
+            "priority": 0.7
+          },
+          {
+            "id": "guard-break",
+            "base_power": 50,
+            "coefficient": 1.45,
+            "cooldown_seconds": 8.0,
+            "cast_seconds": 0.9,
+            "priority": 1.0,
+            "hit_chance": 0.86
+          }
+        ]
+      }
+    ],
+    "enemy": [
+      {
+        "id": "caldera-warden",
+        "name": "Caldera Warden",
+        "level": 30,
+        "hp": 21500,
+        "attack": 125,
+        "defense": 110,
+        "speed": 0.9,
+        "crit_chance": 0.05,
+        "crit_multiplier": 1.5,
+        "hit_chance": 0.68,
+        "damage_variance": 0.12,
+        "skills": [
+          {
+            "id": "molten-swipe",
+            "base_power": 20,
+            "coefficient": 0.75,
+            "cooldown_seconds": 2.4,
+            "cast_seconds": 0.8,
+            "priority": 0.5
+          },
+          {
+            "id": "caldera-slam",
+            "base_power": 80,
+            "coefficient": 1.35,
+            "cooldown_seconds": 9.0,
+            "cast_seconds": 1.5,
+            "priority": 1.0,
+            "hit_chance": 0.55
+          }
+        ],
+        "phases": [
+          {
+            "id": "phase-one",
+            "starts_at_hp_ratio": 1.0,
+            "damage_multiplier": 1.0,
+            "speed_multiplier": 1.0
+          },
+          {
+            "id": "phase-two",
+            "starts_at_hp_ratio": 0.7,
+            "damage_multiplier": 1.08,
+            "speed_multiplier": 1.05
+          },
+          {
+            "id": "phase-three",
+            "starts_at_hp_ratio": 0.35,
+            "damage_multiplier": 1.18,
+            "speed_multiplier": 1.12
+          }
+        ]
+      }
+    ]
+  },
+  "assumptions": [
+    "Hit chance approximates positioning, reaction, and telegraph success.",
+    "No healing, statuses, resource costs, adds, or invulnerability windows are modeled."
+  ]
+}

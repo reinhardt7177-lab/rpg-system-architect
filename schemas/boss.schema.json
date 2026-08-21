@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rpg-system-architect/boss.schema.json",
+  "title": "RPG Boss Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "name", "level", "target_fight_seconds", "stats", "phases", "patterns", "rewards"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "level": { "type": "integer", "minimum": 1 },
+    "target_fight_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "stats": { "$ref": "#/$defs/stats" },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "starts_at_hp_ratio", "purpose", "damage_multiplier", "speed_multiplier", "pattern_ids", "transition"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "starts_at_hp_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "damage_multiplier": { "type": "number", "exclusiveMinimum": 0 },
+          "speed_multiplier": { "type": "number", "exclusiveMinimum": 0 },
+          "pattern_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+          "transition": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "skill_id", "telegraph_seconds", "recovery_seconds", "counterplay", "presentation_event"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "skill_id": { "$ref": "#/$defs/id" },
+          "telegraph_seconds": { "type": "number", "minimum": 0 },
+          "recovery_seconds": { "type": "number", "minimum": 0 },
+          "counterplay": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "presentation_event": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" }
+        }
+      }
+    },
+    "rewards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["xp", "currency", "loot_table_id"],
+      "properties": {
+        "xp": { "type": "number", "minimum": 0 },
+        "currency": { "type": "number", "minimum": 0 },
+        "loot_table_id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hp", "attack", "defense", "speed", "crit_chance", "crit_multiplier"],
+      "properties": {
+        "hp": { "type": "number", "exclusiveMinimum": 0 },
+        "attack": { "type": "number", "minimum": 0 },
+        "defense": { "type": "number", "minimum": 0 },
+        "speed": { "type": "number", "exclusiveMinimum": 0 },
+        "crit_chance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "crit_multiplier": { "type": "number", "minimum": 1 }
+      }
+    }
+  }
+}

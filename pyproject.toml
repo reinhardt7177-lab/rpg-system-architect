@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpg-system-architect"
+version = "0.1.0"
+description = "Data-first RPG design agent, schemas, atlases, and balance simulator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "RPG System Architect contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+validation = ["jsonschema>=4.22", "PyYAML>=6.0"]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+rpg-sim = "simulator.combat_simulator:main"
+rpg-boss-sim = "simulator.boss_simulator:main"
+rpg-balance-report = "simulator.balance_report:main"
+rpg-validate = "simulator.validate:main"
+
+[tool.setuptools]
+packages = ["simulator"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,42 @@
+schema_version: "1.0"
+patterns:
+  - id: radial-slam
+    pressure_channels: [timing, spatial]
+    sequence: [anticipation, expanding-telegraph, impact, recovery]
+    counterplay: [leave-radius, timed-invulnerability, block-if-allowed]
+    tuning_knobs: [radius_m, telegraph_seconds, damage, recovery_seconds]
+  - id: sweeping-beam
+    pressure_channels: [spatial, timing]
+    sequence: [charge, origin-lock, sweep, recovery]
+    counterplay: [cross-behind, outrange, use-cover]
+    tuning_knobs: [arc_degrees, sweep_seconds, turn_direction, damage_per_tick]
+  - id: meteor-zones
+    pressure_channels: [spatial, target-priority]
+    sequence: [target-mark, ground-telegraph, staggered-impact, aftermath]
+    counterplay: [spread, route-path, use-safe-pocket]
+    tuning_knobs: [count, radius_m, delay_seconds, persistence_seconds]
+  - id: summon-wave
+    pressure_channels: [target-priority, resource]
+    sequence: [portal-warning, spawn, add-objective, boss-reentry]
+    counterplay: [interrupt, area-damage, priority-focus]
+    tuning_knobs: [add_count, add_archetype, boss_downtime_seconds]
+  - id: line-charge
+    pressure_channels: [timing, spatial]
+    sequence: [face-target, lane-telegraph, commit, wall-impact, vulnerability]
+    counterplay: [sidestep, bait-position, punish-wall-impact]
+    tuning_knobs: [width_m, speed_mps, telegraph_seconds, recovery_seconds]
+  - id: arena-contraction
+    pressure_channels: [spatial, resource]
+    sequence: [boundary-warning, contraction, hold, release]
+    counterplay: [preposition, manage-zones, save-mobility]
+    tuning_knobs: [safe_radius_m, warning_seconds, hold_seconds]
+  - id: interruptible-ultimate
+    pressure_channels: [target-priority, timing, coordination]
+    sequence: [charge, interrupt-window, resolve-or-cancel, recovery]
+    counterplay: [stagger-check, object-interaction, damage-check]
+    tuning_knobs: [charge_seconds, interrupt_threshold, failure_damage]
+  - id: memory-sequence
+    pressure_channels: [memory, spatial]
+    sequence: [preview-zones, conceal, ordered-resolution, recovery]
+    counterplay: [remember-order, follow-marker, defensive-fallback]
+    tuning_knobs: [sequence_length, preview_seconds, step_interval_seconds]

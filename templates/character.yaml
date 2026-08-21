@@ -1,0 +1,31 @@
+schema_version: "1.0"
+id: ember-vanguard
+version: "1.0.0"
+name: Ember Vanguard
+level: 30
+role: frontline-damage
+tags:
+  - player
+  - melee
+  - fire
+stats:
+  hp: 3200
+  attack: 245
+  defense: 130
+  speed: 1.05
+  crit_chance: 0.15
+  crit_multiplier: 1.5
+resources:
+  - id: stamina
+    maximum: 100
+    regen_per_second: 12
+skill_ids:
+  - cinder-slash
+  - guard-break
+  - phoenix-step
+growth:
+  hp-per-level: 85
+  attack-per-level: 6.5
+  defense-per-level: 3.0
+notes:
+  - "Starter values assume level-30 uncommon equipment."

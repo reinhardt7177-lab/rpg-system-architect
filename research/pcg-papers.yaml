@@ -1,0 +1,11 @@
+schema_version: "1.0"
+question: "How should the project explore a broad RPG content possibility space?"
+source_ids:
+  - togelius-pcg-2011
+working_principles:
+  - "Keep representation, generator, evaluator, and selection/search strategy modular."
+  - "Measure behavioral diversity, not only unique names or parameter tuples."
+  - "Reject schema-valid content that violates counterplay or role constraints."
+open_questions:
+  - "Which behavioral descriptors produce useful novelty maps for skills and monsters?"
+  - "How should designer preference enter multi-objective ranking?"

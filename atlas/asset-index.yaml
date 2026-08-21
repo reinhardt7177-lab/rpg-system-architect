@@ -1,0 +1,51 @@
+schema_version: "1.0"
+policy:
+  redistribution: "No third-party files are vendored by this index."
+  license_statuses: [unverified, verified_at_access, project_approved]
+  reminder: "Recheck the exact asset page and license before use or redistribution."
+assets:
+  - id: effekseer-tool-and-samples
+    name: Effekseer
+    category: [vfx-tool, sample-effects]
+    url: "https://effekseer.github.io/en/index.html"
+    provider: Effekseer Project
+    license_status: verified_at_access
+    license_note: "Tool is described as free and open source; individual samples and runtimes must be checked."
+    accessed: "2026-08-21"
+    tags: [2d, 3d, unity, unreal, webgl]
+  - id: opengameart-rpg-vfx-pack
+    name: RPG VFX Pack
+    category: [sprite-sequence, vfx]
+    url: "https://opengameart.org/content/rpg-vfx-pack"
+    provider: OpenGameArt contributor
+    license_status: unverified
+    license_note: "Conversation research identified this as CC0; verify the live page and every included file before use."
+    accessed: "2026-08-21"
+    tags: [spell, ability, particle, prototype]
+  - id: opengameart-rpg-icons-set
+    name: RPG Icons Set
+    category: [icons, ui]
+    url: "https://opengameart.org/content/rpg-icons-set"
+    provider: OpenGameArt contributor
+    license_status: unverified
+    license_note: "Conversation research identified this as CC0; verify current metadata and attribution requirements."
+    accessed: "2026-08-21"
+    tags: [spell, ability, item, crafting]
+  - id: kenney-game-icons
+    name: Kenney Game Icons
+    category: [icons, ui]
+    url: "https://kenney.nl/assets/game-icons"
+    provider: Kenney
+    license_status: unverified
+    license_note: "Verify the asset page and Kenney license terms at download time."
+    accessed: "2026-08-21"
+    tags: [hud, ability, prototype]
+  - id: itch-free-rpg-effects-index
+    name: itch.io free RPG effects index
+    category: [discovery-index, vfx]
+    url: "https://itch.io/game-assets/free/genre-rpg/tag-effects"
+    provider: itch.io creators
+    license_status: unverified
+    license_note: "Each listing has its own creator and terms; category inclusion is not a license."
+    accessed: "2026-08-21"
+    tags: [slash, magic, lightning, projectile]

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rpg-system-architect/monster.schema.json",
+  "title": "RPG Monster Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "name", "kind", "level", "stats", "behavior", "skill_ids", "rewards"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["standard", "elite", "miniboss"] },
+    "level": { "type": "integer", "minimum": 1 },
+    "tags": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+    "stats": { "$ref": "#/$defs/stats" },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "movement", "loop", "counterplay"],
+      "properties": {
+        "role": { "$ref": "#/$defs/id" },
+        "movement": { "$ref": "#/$defs/id" },
+        "loop": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/id" } },
+        "counterplay": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "skill_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+    "rewards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["xp", "currency"],
+      "properties": {
+        "xp": { "type": "number", "minimum": 0 },
+        "currency": { "type": "number", "minimum": 0 },
+        "loot_table_id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hp", "attack", "defense", "speed", "crit_chance", "crit_multiplier"],
+      "properties": {
+        "hp": { "type": "number", "exclusiveMinimum": 0 },
+        "attack": { "type": "number", "minimum": 0 },
+        "defense": { "type": "number", "minimum": 0 },
+        "speed": { "type": "number", "exclusiveMinimum": 0 },
+        "crit_chance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "crit_multiplier": { "type": "number", "minimum": 1 }
+      }
+    }
+  }
+}

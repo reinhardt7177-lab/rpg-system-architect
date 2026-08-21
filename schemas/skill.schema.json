@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/rpg-system-architect/skill.schema.json",
+  "title": "RPG Skill Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "name", "role", "trigger", "delivery", "targeting", "timing", "cost", "effects", "presentation"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "tags": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true, "default": [] },
+    "trigger": { "enum": ["active", "passive", "reactive", "toggle", "conditional"] },
+    "delivery": { "enum": ["instant", "melee", "projectile", "beam", "dash", "aura", "ground", "summon", "chain"] },
+    "targeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "shape", "range_m", "radius_m", "max_targets"],
+      "properties": {
+        "target": { "enum": ["self", "ally", "enemy", "point", "direction", "area"] },
+        "shape": { "enum": ["point", "circle", "line", "cone", "ring", "chain", "self"] },
+        "range_m": { "type": "number", "minimum": 0 },
+        "radius_m": { "type": "number", "minimum": 0 },
+        "max_targets": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["telegraph_seconds", "cast_seconds", "active_seconds", "recovery_seconds", "cooldown_seconds"],
+      "properties": {
+        "telegraph_seconds": { "type": "number", "minimum": 0 },
+        "cast_seconds": { "type": "number", "minimum": 0 },
+        "active_seconds": { "type": "number", "minimum": 0 },
+        "recovery_seconds": { "type": "number", "minimum": 0 },
+        "cooldown_seconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "amount"],
+      "properties": {
+        "resource": { "type": "string", "minLength": 1 },
+        "amount": { "type": "number", "minimum": 0 }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "base_power", "coefficient", "scaling_stat", "element"],
+        "properties": {
+          "kind": { "enum": ["damage", "heal", "shield", "status", "displacement", "summon", "terrain"] },
+          "base_power": { "type": "number" },
+          "coefficient": { "type": "number" },
+          "scaling_stat": { "type": "string", "minLength": 1 },
+          "element": { "$ref": "#/$defs/id" },
+          "status_id": { "$ref": "#/$defs/id" },
+          "duration_seconds": { "type": "number", "minimum": 0 },
+          "tick_seconds": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "modifiers": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true, "default": [] },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cast_event", "impact_event", "accessibility_cue"],
+      "properties": {
+        "cast_event": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+        "impact_event": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+        "loop_event": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+        "accessibility_cue": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["priority", "use_when"],
+      "properties": {
+        "priority": { "type": "number", "minimum": 0 },
+        "use_when": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+  }
+}

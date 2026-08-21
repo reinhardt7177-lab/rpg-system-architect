@@ -1,0 +1,53 @@
+schema_version: "1.0"
+id: cinder-bolt
+version: "1.0.0"
+name: Cinder Bolt
+role: ranged-burst
+tags:
+  - fire
+  - projectile
+trigger: active
+delivery: projectile
+targeting:
+  target: enemy
+  shape: point
+  range_m: 18
+  radius_m: 1.5
+  max_targets: 3
+timing:
+  telegraph_seconds: 0.25
+  cast_seconds: 0.45
+  active_seconds: 0.0
+  recovery_seconds: 0.2
+  cooldown_seconds: 6.0
+cost:
+  resource: mana
+  amount: 18
+effects:
+  - kind: damage
+    base_power: 35
+    coefficient: 1.25
+    scaling_stat: attack
+    element: fire
+  - kind: status
+    base_power: 0
+    coefficient: 0
+    scaling_stat: attack
+    element: fire
+    status_id: burn
+    duration_seconds: 4
+    tick_seconds: 1
+modifiers:
+  - explosive
+presentation:
+  cast_event: combat.fire.projectile.cast
+  impact_event: combat.fire.projectile.impact
+  loop_event: status.fire.burn
+  accessibility_cue: "Round ground flash, rising pitch, and impact pulse supplement the fire color."
+ai:
+  priority: 0.8
+  use_when:
+    - "target-distance >= 4m"
+    - "at-least-two-targets-within-impact-radius OR priority-target"
+assumptions:
+  - "Explosion damage uses the same primary coefficient with target falloff defined by the runtime."

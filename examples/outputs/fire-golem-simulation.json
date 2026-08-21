@@ -1,0 +1,30 @@
+{
+  "scenario_id": "fire-golem-duel",
+  "scenario_version": "1.0.0",
+  "model_version": "starter-event-sim-0.1.0",
+  "runs": 1000,
+  "seed": 42,
+  "player_win_rate": 0.565,
+  "enemy_win_rate": 0.435,
+  "timeout_rate": 0.0,
+  "ttk_mean_seconds": 236.98936084656097,
+  "ttk_p10_seconds": 223.82645502645528,
+  "ttk_p50_seconds": 237.85714285714286,
+  "ttk_p90_seconds": 248.85714285714286,
+  "winner_remaining_hp_mean_ratio": 0.06274267257743538,
+  "enemy_phase_reach_rates": {
+    "caldera-warden:phase-one": 1.0,
+    "caldera-warden:phase-three": 1.0,
+    "caldera-warden:phase-two": 1.0
+  },
+  "assumptions": [
+    "Hit chance approximates positioning, reaction, and telegraph success.",
+    "No healing, statuses, resource costs, adds, or invulnerability windows are modeled."
+  ],
+  "limitations": [
+    "Hit chance is a proxy for positioning, reaction, avoidance, and target access.",
+    "The model omits navigation, resources, statuses, healing, threat, adds, and invulnerability.",
+    "Actors use a fixed highest-priority available-skill policy.",
+    "Simulation results require human playtesting for readability, fairness, and enjoyment."
+  ]
+}

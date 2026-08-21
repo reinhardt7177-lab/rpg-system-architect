@@ -1,0 +1,13 @@
+schema_version: "1.0"
+question: "How should generated RPG definitions map to engine systems without coupling gameplay to presentation?"
+source_ids:
+  - epic-gas-overview
+  - epic-gas-understanding
+  - effekseer-official
+working_principles:
+  - "Definitions, runtime state, authoritative effects, and cosmetic feedback should have distinct ownership."
+  - "Presentation subscribes to semantic gameplay events; it never decides whether damage occurred."
+  - "Engine-specific adapters should consume the same validated content contracts."
+open_questions:
+  - "Which schema fields need import adapters for each target engine?"
+  - "How should versioned content migrations be handled in live games?"

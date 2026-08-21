@@ -1,0 +1,12 @@
+schema_version: "1.0"
+question: "How can boss encounters be generated and balanced without reducing them to HP and DPS?"
+source_ids:
+  - raidenv-2023
+  - fighterdda-2025
+working_principles:
+  - "Model phases, patterns, agent policies, and environmental constraints as configurable data."
+  - "Measure phase reach rate, wipe cause, pattern exposure, and time distribution in addition to win rate."
+  - "Use simulation to prioritize playtests, not to replace human fairness and readability evaluation."
+open_questions:
+  - "How well do simulated avoidance probabilities predict actual reaction performance?"
+  - "Which metrics best expose mechanically unfair overlap combinations?"

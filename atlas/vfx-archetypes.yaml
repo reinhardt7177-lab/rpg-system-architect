@@ -1,0 +1,34 @@
+schema_version: "1.0"
+vfx_archetypes:
+  - id: fire-projectile
+    anticipation: hand-or-weapon-charge
+    origin: socket-event
+    motion: projectile-core-plus-trail
+    impact: flash-sparks-shockwave
+    persistence: ember-and-burn-loop
+    dissipation: smoke-and-fade
+    accessibility: "Pair orange/red with a round expanding shape and low-frequency ignition cue."
+  - id: ice-ground-zone
+    anticipation: frost-rune
+    origin: ground-target
+    motion: inward-crystal-growth
+    impact: shard-burst
+    persistence: cracked-frost-boundary
+    dissipation: melt-or-shatter
+    accessibility: "Use a sharp border and crystalline audio; do not rely on blue alone."
+  - id: lightning-chain
+    anticipation: charge-arcs
+    origin: cast-socket
+    motion: segmented-target-links
+    impact: flash-spark-ring
+    persistence: brief-residual-arcs
+    dissipation: afterimage-fade
+    accessibility: "Use link geometry, intensity pulse, and per-target sound timing."
+  - id: boss-danger-telegraph
+    anticipation: semantic-warning
+    origin: gameplay-hit-shape
+    motion: timer-fill-or-boundary-pulse
+    impact: synchronized-hit-confirmation
+    persistence: hazard-loop-if-needed
+    dissipation: clear-safe-state
+    accessibility: "Provide shape, motion, audio cadence, and optional high-contrast mode."
